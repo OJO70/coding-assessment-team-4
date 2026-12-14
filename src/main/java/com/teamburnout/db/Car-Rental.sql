@@ -24,8 +24,8 @@ booking_type VARCHAR(50) NOT NULL check (total_booking_cost >0),
 total_booking_cost NUMERIC (5,2) NOT NULL,
 suspended BOOLEAN DEFAULT FALSE NOT NULL,
 cancelled BOOLEAN DEFAULT FALSE NOT NULL,
-FOREIGN KEY customer_id REF Customers(customer_id),
-FOREIGN KEY vehicle_id REF Vehicles(vehicle_id)
+FOREIGN KEY customer_id REFERENCES Customers(customer_id),
+FOREIGN KEY vehicle_id REFERENCES Vehicles(vehicle_id)
 );
 
 
