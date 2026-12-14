@@ -15,18 +15,20 @@ colour VARCHAR (20) NOT NULL
 
 
 CREATE TABLE Bookings (
-booking_id VARCHAR (50) PRIMARY KEY,
-customer_id UUID,
-vehicle_id UUID ,
+booking_id VARCHAR(50) PRIMARY KEY,
+customer_id UUID NOT NULL,
+vehicle_id UUID NOT NULL,
 start_time TIMESTAMP NOT NULL,
 end_time TIMESTAMP NOT NULL,
-booking_type VARCHAR(50) NOT NULL check (total_booking_cost >0),
-total_booking_cost NUMERIC (5,2) NOT NULL,
+booking_type VARCHAR(50) NOT NULL,
+total_booking_cost NUMERIC(10,2) NOT NULL CHECK (total_booking_cost > 0),
 suspended BOOLEAN DEFAULT FALSE NOT NULL,
 cancelled BOOLEAN DEFAULT FALSE NOT NULL,
-FOREIGN KEY customer_id REFERENCES Customers(customer_id),
-FOREIGN KEY vehicle_id REFERENCES Vehicles(vehicle_id)
+CHECK (end_time > start_time),
+FOREIGN KEY (customer_id) REFERENCES Customers(customer_id),
+FOREIGN KEY (vehicle_id) REFERENCES Vehicles(vehicle_id)
 );
+
 
 
 
