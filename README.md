@@ -7,3 +7,9 @@ Our members include:
 - Abdul Mohamoud
 - Suhayb Musa
 - Oliver Owens
+
+# To Run:
+
+docker exec -i <container_name> psql -U <user> -d <database_name> < ./script.sql
+
+The above fields are available in the .env file.
