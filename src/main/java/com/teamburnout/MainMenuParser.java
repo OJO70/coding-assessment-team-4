@@ -1,4 +1,4 @@
-package main;
+package main.java.com.teamburnout;
 import java.util.Scanner;
 
 public class MainMenuParser {

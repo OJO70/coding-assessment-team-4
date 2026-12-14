@@ -1,6 +1,8 @@
-package main;
+package main.java.com.teamburnout;
 
 import java.util.Scanner;
+
+import main.java.com.teamburnout.MainMenuParser;
 
 public class MainMenu {
     public static Scanner stdin = new Scanner(System.in);
