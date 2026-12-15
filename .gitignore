@@ -4,6 +4,9 @@
 # Maven files
 target/
 
+# Misc
+.DS_Store
+
 # Environment variables
 .env
 
