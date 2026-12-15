@@ -13,6 +13,9 @@ set +a
 echo "Starting PostgreSQL..."
 docker compose up -d
 
+# Added sleep for 5 seconds because the container does not come up in time for the script to carry on going.
+sleep 5
+
 # Creates the database and then inputs the data from the sql files made by Abdul.
 echo "Creating database tables..."
 docker exec -i rental_db psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
