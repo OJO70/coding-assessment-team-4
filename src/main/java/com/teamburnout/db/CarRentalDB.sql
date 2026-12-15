@@ -1,5 +1,5 @@
-CREATE TABLE User (
-customer_id UUID PRIMARY KEY,
+CREATE TABLE Users (
+user_id UUID PRIMARY KEY,
 name VARCHAR (50) NOT NULL,
 username VARCHAR (50) NOT NULL UNIQUE,
 password VARCHAR (50) NOT NULL,
@@ -17,7 +17,7 @@ colour VARCHAR (50) NOT NULL
 
 CREATE TABLE Bookings (
 booking_id VARCHAR(50) PRIMARY KEY,
-customer_id UUID NOT NULL,
+user_id UUID NOT NULL,
 vehicle_id UUID NOT NULL,
 start_time TIMESTAMP NOT NULL,
 end_time TIMESTAMP NOT NULL,
@@ -26,7 +26,7 @@ total_booking_cost NUMERIC(10,2) NOT NULL CHECK (total_booking_cost > 0),
 suspended BOOLEAN DEFAULT FALSE NOT NULL,
 cancelled BOOLEAN DEFAULT FALSE NOT NULL,
 CHECK (end_time > start_time),
-FOREIGN KEY (customer_id) REFERENCES Customers(customer_id),
+FOREIGN KEY (user_id) REFERENCES Users(user_id),
 FOREIGN KEY (vehicle_id) REFERENCES Vehicles(vehicle_id)
 );
 
