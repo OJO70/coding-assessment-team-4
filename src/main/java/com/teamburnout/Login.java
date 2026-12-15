@@ -24,7 +24,7 @@ public class Login {
                 return true;
             } else if (userCount > 1) {
                 // If the number of people with this username and password is greater than 1
-                System.out.print("We have got duplicate users.\n");
+                System.out.print("We have got duplicate admins.\n");
             }
         } catch (SQLException se) {
             System.out.print("A database error has occurred: ");
