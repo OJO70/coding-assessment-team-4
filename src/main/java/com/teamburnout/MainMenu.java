@@ -20,7 +20,18 @@ public class MainMenu {
         int choice = MainMenuParser.main(3);
 
         if (choice == 1) {
-            //Login.main();
+            System.out.print("Enter your username: ");
+            String username = stdin.nextLine();
+            System.out.print("Enter your password: ");
+            String password = stdin.nextLine();
+
+            if (Login.loginAsUser(username, password)) {
+                // If the user successfully logs in
+                LoggedInMenu.main();
+            } else {
+                // If the user fails to log in
+                System.out.print("The username or password is incorrect.\n");
+            }
         }
         else if (choice == 2) {
             //Register.main();
