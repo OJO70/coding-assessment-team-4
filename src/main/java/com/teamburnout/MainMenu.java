@@ -20,7 +20,7 @@ public class MainMenu {
             //Register.main();
         }
         else {
-            
+            System.out.printf("Thank you for using our services!\nGoodbye!");
         }
     }
 
