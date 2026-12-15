@@ -1,8 +1,6 @@
 package com.teamburnout;
 
-import java.io.InputStream;
 import java.sql.*;
-import java.util.Properties;
 
 public class Login {
     public static boolean loginAsAdmin(String username, String password) {
@@ -37,7 +35,6 @@ public class Login {
         }
 
         return false;
-    }
     }
 
     public static boolean loginAsUser(String username, String password) {
