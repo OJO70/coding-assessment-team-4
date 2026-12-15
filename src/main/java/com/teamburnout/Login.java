@@ -1,6 +1,7 @@
 package com.teamburnout;
 
 import java.io.InputStream;
+import java.sql.*;
 import java.util.Properties;
 
 public class Login {
@@ -15,5 +16,25 @@ public class Login {
         }
 
         return username.equals(props.getProperty("user")) && password.equals(props.getProperty("password"));
+    }
+
+    public static boolean loginAsUser(String username, String password) {
+        try {
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("SELECT * FROM Users WHERE username = ? AND password = ?;");
+            statement.setString(1, username);
+            statement.setString(2, password);
+            ResultSet results = statement.executeQuery();
+
+            System.out.print(results);
+        } catch (SQLException se) {
+            System.out.print("A database error has occurred: ");
+            se.printStackTrace();
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred: ");
+            e.printStackTrace();
+        }
+
+        return false;
     }
 }
