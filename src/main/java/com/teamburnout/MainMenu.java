@@ -9,7 +9,7 @@ public class MainMenu {
 
     public static void main() {
         System.out.printf("Welcome to Burnout vehicle rentals!\nPlease select an option from the main menu:\n");
-        System.out.printf("[1] Login\n\n[2] Register\n\n[3] Exit");
+        System.out.printf("[1] Login\n\n[2] Register\n\n[3] Exit\n");
 
         int choice = MainMenuParser.main(3);
 

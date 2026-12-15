@@ -74,7 +74,7 @@ public class MainMenuParserTest {
     @Test
     public void InputCorrectOnThirdTry() {
         // The \n simulates a second input 
-        MainMenuParser.stdin = new Scanner("-1\ndog\n2");
+        MainMenuParser.stdin = new Scanner("-1\ndog\n2\n");
 
         Integer result = MainMenuParser.consoleInt(8);
 

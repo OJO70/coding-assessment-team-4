@@ -6,11 +6,11 @@ public class MainMenuParser {
 
     // limit: This input permater denotes what the upper integer option limit is.
     public static Integer main(int limit) {
-        return consoleInt(4);
+        return consoleInt(limit);
     }
     
     public static Integer consoleInt(int limit) {
-        System.out.printf("please enter an int: ");
+        System.out.printf("Please enter an int: ");
         while(stdin.hasNext()) {
             
             if (stdin.hasNextInt()) {
