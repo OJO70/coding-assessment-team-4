@@ -3,3 +3,6 @@
 
 # Maven files
 target/
+
+# Environment variables
+.env
