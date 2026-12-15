@@ -10,7 +10,7 @@ Our members include:
 
 # To Run:
 
-mvm, docker and docker compose need to be isntalled for this project to run.
+mvn, docker and docker compose need to be isntalled for this project to run.
 
 `bash start.sh`
 
