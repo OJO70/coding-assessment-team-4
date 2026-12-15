@@ -4,6 +4,12 @@
 # Maven files
 target/
 
+# Misc
+.DS_Store
+
+# Credential files
+*.properties
+
 # Environment variables
 .env
 
