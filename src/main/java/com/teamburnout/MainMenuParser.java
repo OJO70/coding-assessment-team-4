@@ -10,7 +10,7 @@ public class MainMenuParser {
     }
     
     public static Integer consoleInt(int limit) {
-        System.out.printf("please enter an int: ");
+        System.out.printf("Please enter an int: ");
         while(stdin.hasNext()) {
             
             if (stdin.hasNextInt()) {
