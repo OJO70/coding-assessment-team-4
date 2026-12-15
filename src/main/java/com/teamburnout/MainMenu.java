@@ -25,7 +25,10 @@ public class MainMenu {
             System.out.print("Enter your password: ");
             String password = stdin.nextLine();
 
-            if (Login.loginAsUser(username, password)) {
+            if (Login.loginAsAdmin(username, password)) {
+                // If the user successfully logs in as an admin
+                LoggedInMenu.main();
+            } else if (Login.loginAsUser(username, password)) {
                 // If the user successfully logs in
                 LoggedInMenu.main();
             } else {
