@@ -23,7 +23,7 @@ public class Database {
 
             props.load(in);
         } catch (IOException e){
-            throw new RuntimeException("Could not load " + PROPERTIES_FILE);
+            throw new RuntimeException("Could not load " + PROPERTIES_FILE, e);
         }
     }
 public static Connection getConnection() throws SQLException{
