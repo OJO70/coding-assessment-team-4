@@ -4,7 +4,8 @@ import java.util.Scanner;
 public class MainMenuParser {
     public static Scanner stdin = new Scanner(System.in);
 
-    public static Integer main(int result) {
+    // limit: This input permater denotes what the upper integer option limit is.
+    public static Integer main(int limit) {
         return consoleInt(4);
     }
     
