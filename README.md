@@ -10,6 +10,8 @@ Our members include:
 
 # To Run:
 
-docker exec -i <container_name> psql -U <user> -d <database_name> < ./script.sql
+mvm, docker and docker compose need to be isntalled for this project to run.
 
-The above fields are available in the .env file.
+`bash start.sh`
+
+The appropriate .env file will also be provided
