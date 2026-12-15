@@ -1,0 +1,32 @@
+package com.teamburnout;
+
+import java.util.Scanner;
+
+public class LoggedInMenu {
+    public static Scanner stdin = new Scanner(System.in);
+
+    public static void main() {
+        System.out.printf("You are succesfully logged in.\nPlease select an option from below:\n");
+        System.out.printf("[1] Search a Vehicle\n\n[2] Browse Vehicles\n\n[3] Make a booking\n\n[4] Manage bookings\n\n[5] Log out\n");
+
+        int choice = MainMenuParser.main(5);
+
+        if (choice == 1) {
+            //SearchVehicle.main();
+        }
+        else if (choice == 2) {
+            //BrowseVehicle.main();
+        }
+        else if (choice == 3) {
+            //MakeBooking.main();
+        }
+        else if (choice == 4) {
+            //ManageBookings.main();
+        }
+        else {
+            //After log out message return the customer user to the main menu.
+            System.out.printf("You have been logged out\n\n");
+            MainMenu.main();
+        }
+    }
+}
