@@ -1,8 +1,8 @@
-package main.java.com.teamburnout;
+package com.teamburnout;
 
 import java.util.Scanner;
 
-import main.java.com.teamburnout.MainMenuParser;
+import com.teamburnout.MainMenuParser;
 
 public class MainMenu {
     public static Scanner stdin = new Scanner(System.in);
@@ -14,10 +14,10 @@ public class MainMenu {
         int choice = MainMenuParser.main(3);
 
         if (choice == 1) {
-            Login.main();
+            //Login.main();
         }
         else if (choice == 2) {
-            Register.main();
+            //Register.main();
         }
         else {
             
