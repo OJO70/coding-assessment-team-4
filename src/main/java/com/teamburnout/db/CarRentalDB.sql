@@ -1,16 +1,16 @@
 CREATE TABLE Customers (
 customer_id UUID PRIMARY KEY,
-name VARCHAR (20) NOT NULL,
-username VARCHAR (20) NOT NULL,
-password VARCHAR (20) NOT NULL,
-address VARCHAR (20) NOT NULL
+name VARCHAR (50) NOT NULL,
+username VARCHAR (50) NOT NULL,
+password VARCHAR (50) NOT NULL,
+address VARCHAR (50) NOT NULL
 );
 
 CREATE TABLE Vehicles (
 vehicle_id UUID PRIMARY KEY,
-make VARCHAR (20) NOT NULL,
-model VARCHAR (20) NOT NULL,
-colour VARCHAR (20) NOT NULL
+make VARCHAR (50) NOT NULL,
+model VARCHAR (50) NOT NULL,
+colour VARCHAR (50) NOT NULL
 );
 
 
