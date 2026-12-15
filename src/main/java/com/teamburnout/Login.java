@@ -14,6 +14,6 @@ public class Login {
             return false;
         }
 
-        return username.equals(props.getProperty("user")) && password.equals("password");
+        return username.equals(props.getProperty("user")) && password.equals(props.getProperty("password"));
     }
 }
