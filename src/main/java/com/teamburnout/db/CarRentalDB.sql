@@ -1,9 +1,10 @@
-CREATE TABLE Customers (
+CREATE TABLE User (
 customer_id UUID PRIMARY KEY,
 name VARCHAR (50) NOT NULL,
-username VARCHAR (50) NOT NULL,
+username VARCHAR (50) NOT NULL UNIQUE,
 password VARCHAR (50) NOT NULL,
-address VARCHAR (50) NOT NULL
+address VARCHAR (50) NOT NULL,
+is_admin BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE Vehicles (
@@ -28,6 +29,9 @@ CHECK (end_time > start_time),
 FOREIGN KEY (customer_id) REFERENCES Customers(customer_id),
 FOREIGN KEY (vehicle_id) REFERENCES Vehicles(vehicle_id)
 );
+
+
+
 
 
 
