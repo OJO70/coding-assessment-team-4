@@ -21,3 +21,7 @@ docker exec -i rental_db psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGR
 echo "Inserting seed data..."
 docker exec -i rental_db psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
     < src/main/java/com/teamburnout/db/seedData.sql
+
+mvn clean install
+
+java src/main/java/com/teamburnout/App.java
