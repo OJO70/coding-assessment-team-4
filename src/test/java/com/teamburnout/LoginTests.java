@@ -4,25 +4,34 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import java.io.InputStream;
-import java.util.Properties;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class LoginTests {
     private static String username = "";
     private static String password = "";
 
     void getAdminCredentials() {
-        Properties props = new Properties();
+        try {
+            // Get the number of users with this username and password
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("SELECT * FROM Users WHERE is_admin = true;");
+            ResultSet results = statement.executeQuery();
 
-        try (InputStream is = Login.class.getClassLoader().getResourceAsStream("admin.properties")) {
-            props.load(is);
+            // Get the admin credentials
+            while (results.next()) {
+                username = results.getString("username");
+                password = results.getString("password");
+            }
+        } catch (SQLException se) {
+            System.out.print("A database error has occurred: ");
+            se.printStackTrace();
         } catch (Exception e) {
+            System.out.print("An unknown error has occurred: ");
             e.printStackTrace();
-            return;
         }
-
-        username = props.getProperty("user");
-        password = props.getProperty("password");
     }
 
     @Test
@@ -30,6 +39,7 @@ public class LoginTests {
         getAdminCredentials();
 
         assertTrue(Login.loginAsAdmin(username, password));
+        assertTrue(Login.loginAsUser(username, password));
     }
 
     @Test

@@ -26,13 +26,14 @@ public class Database {
             throw new RuntimeException("Could not load " + PROPERTIES_FILE, e);
         }
     }
-public static Connection getConnection() throws SQLException{
-        String url = props.getProperty("db.url");
-        String user = props.getProperty("db.user");
-        String pass = props.getProperty("db.password");
 
-        return DriverManager.getConnection(url, user, pass);
-}
+    public static Connection getConnection() throws SQLException{
+            String url = props.getProperty("db.url");
+            String user = props.getProperty("db.user");
+            String pass = props.getProperty("db.password");
+
+            return DriverManager.getConnection(url, user, pass);
+    }
 
 }
 
