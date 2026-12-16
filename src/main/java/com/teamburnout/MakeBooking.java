@@ -8,6 +8,9 @@ import java.util.Scanner;
 public class MakeBooking {
     public static Scanner stdin = new Scanner(System.in);
 
+    private static LocalDateTime pickupDate;
+    private static LocalDateTime dropoffDate;
+
     public static void main() {
         // Controls the booking journey
         enterTimeAndDate();
@@ -25,12 +28,12 @@ public class MakeBooking {
                 String pickupInput = stdin.nextLine();
 
                 // Uses the formatter above to parse the user input.
-                LocalDateTime pickupDate = LocalDateTime.parse(pickupInput, format);
+                pickupDate = LocalDateTime.parse(pickupInput, format);
 
                 System.out.println("Please enter your desired drop-off date (DD/MM/YYYY HH:MM):\n\n");
                 String dropoffInput = stdin.nextLine();
 
-                LocalDateTime dropoffDate = LocalDateTime.parse(dropoffInput, format);
+                dropoffDate = LocalDateTime.parse(dropoffInput, format);
 
                 // Time and date check: This checks that the date and time ar concurrent and acceptable.
                 if (!dropoffDate.isAfter(pickupDate)) {
