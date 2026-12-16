@@ -14,8 +14,63 @@ INSERT INTO Vehicles (vehicle_id, make, model, colour) VALUES
   ('10000000-0000-0000-0000-000000000005', 'BMW',        '3 Series', 'Grey');
 
 --bookings
-INSERT INTO Bookings (booking_id, user_id, vehicle_id, start_time, end_time, booking_type, total_booking_cost) VALUES
-  ('BK01',
+INSERT INTO Bookings (booking_id, user_id, vehicle_id, start_time, end_time, booking_type, total_booking_cost, suspended, cancelled) VALUES
+  ('00000000-0000-0000-0000-000000000001',
    (SELECT user_id FROM Users WHERE username = 'Admin'),
    (SELECT vehicle_id FROM Vehicles WHERE model = 'Fiesta'),
-   '2026-12-20 09:00', '2026-12-23 09:00', 'rental', 105.00);
+   '2026-12-20 09:00',
+   '2026-12-21 09:00',
+   'rental',
+   55.00,
+   true,
+   false),
+
+  ('00000000-0000-0000-0000-000000000002',
+   (SELECT user_id FROM Users WHERE username = 'Admin'),
+   (SELECT vehicle_id FROM Vehicles WHERE model = 'Fiesta'),
+   '2026-12-20 09:00',
+   '2026-12-23 09:00',
+   'rental',
+   105.00,
+   false,
+   false),
+
+  ('00000000-0000-0000-0000-000000000003',
+   (SELECT user_id FROM Users WHERE username = 'Keane'),
+   (SELECT vehicle_id FROM Vehicles WHERE model = 'Golf'),
+   '2026-12-20 09:00',
+   '2026-12-23 09:00',
+   'rental',
+   105.00,
+   false,
+   false),
+
+  ('00000000-0000-0000-0000-000000000004',
+   (SELECT user_id FROM Users WHERE username = 'Joshau'),
+   (SELECT vehicle_id FROM Vehicles WHERE model = '3 Series'),
+   '2026-12-20 09:00',
+   '2026-12-23 09:00',
+   'rental',
+   105.00,
+   false,
+   false),
+
+  ('00000000-0000-0000-0000-000000000005',
+   (SELECT user_id FROM Users WHERE username = 'Joshau'),
+   (SELECT vehicle_id FROM Vehicles WHERE model = '3 Series'),
+   '2026-12-24 09:00',
+   '2026-12-24 11:00',
+   'rental',
+   105.00,
+   false,
+   false),
+
+  ('00000000-0000-0000-0000-000000000006',
+   (SELECT user_id FROM Users WHERE username = 'Stevenson'),
+   (SELECT vehicle_id FROM Vehicles WHERE model = 'Golf'),
+   '2026-12-20 09:00',
+   '2026-12-23 09:00',
+   'rental',
+   105.00,
+   false,
+   true);
