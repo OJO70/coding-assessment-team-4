@@ -22,7 +22,7 @@ public class ViewBookings {
             System.out.println("\nYour bookings are:");
 
             while (results.next()) {
-                String booking = results.getString("booking_type") + ", " + results.getString("start_time") + " - " + results.getString("end_time") + ": " + results.getString("make") + " " + results.getString("model") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
+                String booking = results.getString("booking_type") + " - from " + results.getString("start_time") + " to " + results.getString("end_time") + " - " + results.getString("make") + " " + results.getString("model") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
 
                 if (results.getBoolean("suspended")) {
                     booking += "This booking has been suspended.";
