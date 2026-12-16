@@ -15,7 +15,7 @@ public class ViewBookings {
             // Get the bookings
             Connection conn = Database.getConnection();
             PreparedStatement statement = conn.prepareStatement("SELECT * FROM Bookings WHERE user_id = ?;");
-            statement.setString(1, "");
+            statement.setString(1, Login.user_id);
             ResultSet results = statement.executeQuery();
 
             // Get the admin credentials
