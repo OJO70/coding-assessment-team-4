@@ -27,7 +27,5 @@ docker exec -i rental_db psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGR
 
 mvn clean install
 
-# java src/main/java/com/teamburnout/App.java
-
 # Launch Java application using Maven
 mvn compile exec:java -Dexec.mainClass="com.teamburnout.App"
