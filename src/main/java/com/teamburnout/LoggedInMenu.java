@@ -6,7 +6,7 @@ public class LoggedInMenu {
     public static Scanner stdin = new Scanner(System.in);
 
     public static void main() {
-        System.out.printf("You are succesfully logged in.\nPlease select an option from below:\n");
+        System.out.printf("You are succesfully logged in, %s.\nPlease select an option from below:\n", Login.user_name);
         System.out.printf("[1] Search a Vehicle\n\n[2] Browse Vehicles\n\n[3] Make a booking\n\n[4] Manage bookings\n\n[5] Log out\n");
 
         int choice = MainMenuParser.main(5);
