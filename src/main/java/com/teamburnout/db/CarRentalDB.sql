@@ -11,7 +11,8 @@ CREATE TABLE Vehicles (
 vehicle_id UUID PRIMARY KEY,
 make VARCHAR (50) NOT NULL,
 model VARCHAR (50) NOT NULL,
-colour VARCHAR (50) NOT NULL
+colour VARCHAR (50) NOT NULL,
+current_location VARCHAR (50) NOT NULL
 );
 
 CREATE TABLE Bookings (

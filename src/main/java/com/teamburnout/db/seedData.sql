@@ -6,12 +6,13 @@ INSERT INTO Users (user_id, name, username, password, address, is_admin) VALUES
   ('00000000-0000-0000-0000-000000000004', 'Shakur',      'Stevenson', 'Shak123',  '4 Blue Avenue, Cardiff', FALSE);
 
 --vehicles
-INSERT INTO Vehicles (vehicle_id, make, model, colour) VALUES
-  ('10000000-0000-0000-0000-000000000001', 'Ford',       'Fiesta',   'Blue'),
-  ('10000000-0000-0000-0000-000000000002', 'Vauxhall',   'Corsa',    'Red'),
-  ('10000000-0000-0000-0000-000000000003', 'Toyota',     'Yaris',    'White'),
-  ('10000000-0000-0000-0000-000000000004', 'Volkswagen', 'Golf',     'Black'),
-  ('10000000-0000-0000-0000-000000000005', 'BMW',        '3 Series', 'Grey');
+INSERT INTO Vehicles (vehicle_id, make, model, colour, current_location) VALUES
+  ('10000000-0000-0000-0000-000000000001', 'Ford',       'Fiesta',   'Blue', 'London' ),
+  ('10000000-0000-0000-0000-000000000002', 'Vauxhall',   'Corsa',    'Red', 'Manchester'),
+  ('10000000-0000-0000-0000-000000000003', 'Toyota',     'Yaris',    'White', 'Swansea'),
+  ('10000000-0000-0000-0000-000000000004', 'Volkswagen', 'Golf',     'Black', 'Cardiff'),
+  ('10000000-0000-0000-0000-000000000005', 'BMW',        '3 Series', 'Grey', 'Glasgow'),
+  ('10000000-0000-0000-0000-000000000006', 'Rolls Royce',   'Cullinan', 'Grey', 'Edinburgh');
 
 --bookings
 INSERT INTO Bookings (booking_id, user_id, vehicle_id, start_time, end_time, booking_type, total_booking_cost, suspended, cancelled) VALUES
