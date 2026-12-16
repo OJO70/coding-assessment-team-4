@@ -32,6 +32,28 @@ public class RegisterNewUser {
         return name;
     }
 
+    public static String registerPassword() {
+        String password = "";
+
+        while (true) {
+            System.out.print("Please enter your password: ");
+            password = scanner.nextLine();
+
+            if (password.length() > 50) {
+                // If the password is too long
+                System.out.println("Your password must be below 50 characters. Please try again.");
+            } else if (password.isBlank()) {
+                // If the user did not type anything
+                System.out.println("You must type your password. Please try again.");
+            } else {
+                // If the password fits the requirements
+                break;
+            }
+        }
+
+        return password;
+    }
+
     public static String registerUsername() {
         List<String> existingUsernames = new ArrayList<>();
 
