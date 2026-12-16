@@ -11,6 +11,27 @@ import java.util.Scanner;
 public class RegisterNewUser {
     static Scanner scanner = new Scanner(System.in);
 
+    public static String registerAddress() {
+        String address = "";
+        while (true) {
+            System.out.print("Please enter your address: ");
+            address = scanner.nextLine();
+
+            if (address.length() > 200) {
+                // If the address is too long
+                System.out.println("Your address must be below 200 characters. Please try again.");
+            } else if (address.isBlank()) {
+                // If the user did not type anything
+                System.out.println("You must type your address. Please try again.");
+            } else {
+                // If the address fits the requirements
+                break;
+            }
+        }
+
+        return address;
+    }
+
     public static String registerName() {
         String name = "";
         while (true) {
