@@ -21,6 +21,7 @@ public class Vehicles {
             PreparedStatement findAvailable = connection.prepareStatement(sql);
             ResultSet cars = findAvailable.executeQuery();
 
+            // read each available car from the results
             System.out.println("\n\nAvailable cars:\n");
             while (cars.next()) {
                 UUID id = UUID.fromString(cars.getString("vehicle_id"));
@@ -28,7 +29,7 @@ public class Vehicles {
                 String model = cars.getString("model");
                 String colour = cars.getString("colour");
                 String location = cars.getString("current_location");
-
+            // available vehicles printed
                 vehicleIds.add(id);
                 System.out.println("[" + vehicleIds.size() + "] " + "Make: " + make);
                 System.out.println("    Model: " + model);
