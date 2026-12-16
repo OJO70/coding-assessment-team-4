@@ -127,13 +127,15 @@ public class RegisterNewUser {
         String address = registerAddress();
         String username = registerUsername();
         String password = registerPassword();
+        String new_id = "";
 
         try {
             // Insert a fake user into the database.
             Connection conn = Database.getConnection();
             PreparedStatement statement = conn.prepareStatement("INSERT INTO users (user_id, name, username, password, address) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
 
-            statement.setString(1, new Faker(Locale.UK).credentials().userId("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")); // User ID
+            new_id = new Faker(Locale.UK).credentials().userId("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
+            statement.setString(1, new_id); // User ID
             statement.setString(2, name); // Full name
             statement.setString(3, username); // Username
             statement.setString(4, password); // Password
@@ -146,5 +148,13 @@ public class RegisterNewUser {
             System.out.print("An unknown error has occurred while registering a new user: ");
             e.printStackTrace();
         }
+
+        // Ensure that the user is logged in
+        Login.user_id = new_id;
+        Login.user_name = name;
+
+        // Let the user know that they have successfully registered
+        System.out.println("\nYou have successfully registered!");
+        LoggedInMenu.main();
     }
 }
