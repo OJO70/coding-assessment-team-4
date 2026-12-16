@@ -17,7 +17,7 @@ public class LoggedInMenu {
         else if (choice == 2) {
             System.out.printf("These are the vehicles that we offer:\n\n");
             BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
-            System.out.println("Press any button to return to the menu\n\n");
+            System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             LoggedInMenu.main();
             // Currently jsut shows the list of vehicvles.
