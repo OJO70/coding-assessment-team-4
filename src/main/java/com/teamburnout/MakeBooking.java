@@ -20,6 +20,7 @@ public class MakeBooking {
         // Controls the booking journey
         enterTimeAndDate();
         enterLocation();
+        confirmBooking();
     }
 
     public static void enterTimeAndDate() {
@@ -91,6 +92,16 @@ public class MakeBooking {
 
     public static void confirmBooking() {
         // Displays booking details for confirmation.
+
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        System.out.println("\nPlease confirm the booking details below are correct:\n");
+
+        System.out.println("Pick-up date: " + pickupDate.format(format));
+        System.out.println("Drop-off date: " + dropoffDate.format(format));
+
+        System.out.println("Pick-up location: " + pickupLocation);
+        System.out.println("Drop-off location: " + dropoffLocation);
     }
 
     public static void saveBooking() {
