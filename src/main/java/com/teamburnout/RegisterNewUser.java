@@ -1,11 +1,14 @@
 package com.teamburnout;
 
+import net.datafaker.Faker;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class RegisterNewUser {
@@ -117,5 +120,31 @@ public class RegisterNewUser {
         }
 
         return username;
+    }
+
+    public static void register() {
+        String name = registerName();
+        String address = registerAddress();
+        String username = registerUsername();
+        String password = registerPassword();
+
+        try {
+            // Insert a fake user into the database.
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("INSERT INTO users (user_id, name, username, password, address) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
+
+            statement.setString(1, new Faker(Locale.UK).credentials().userId("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")); // User ID
+            statement.setString(2, name); // Full name
+            statement.setString(3, username); // Username
+            statement.setString(4, password); // Password
+            statement.setString(5, address); // Address
+            statement.execute();
+        } catch (SQLException se) {
+            System.out.print("A database error has occurred while registering a new user: ");
+            se.printStackTrace();
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while registering a new user: ");
+            e.printStackTrace();
+        }
     }
 }
