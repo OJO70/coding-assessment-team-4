@@ -16,7 +16,7 @@ public class MakeBooking {
     public static void enterTimeAndDate() {
 
         // Enforces date and time formatting
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm\n\n");
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
         while (true) {
             try {
