@@ -5,14 +5,13 @@ import java.sql.*;
 public class BrowseVehicles {
     public static ArrayList<String[]>  browseVehicle() {
         // This returns the list of all vehicles.
-
+        ArrayList<String[]> vehicles = new ArrayList<>();
         try {
             Connection conn = Database.getConnection();
             PreparedStatement statement = conn.prepareStatement(
             "SELECT make, model, colour FROM Vehicles;"
         );
-         ResultSet results = statement.executeQuery();
-         ArrayList<String[]> vehicles = new ArrayList<>();
+         ResultSet results = statement.executeQuery();  
 
          while (results.next()) {
             String[] vehicle = {
@@ -35,11 +34,30 @@ public class BrowseVehicles {
         // e.g. String[] firstVehicle = vehicles.get(0);
         // System.out.println(firstVehicle[0]);
 
-        return vehicles;
-
         } catch (SQLException se) {
             System.out.print("A database error has occurred: ");
             se.printStackTrace();
         }
+
+        return vehicles;
     }
+
+    // This method now enables the numbered printing of the array list.
+    public static void printBrowseVehicle(ArrayList<String[]> vehicles) {
+        for (int i = 0; i < vehicles.size(); i++) {
+
+        String[] vehicle = vehicles.get(i);
+
+        System.out.println("Vehicle " + (i + 1));
+
+        System.out.println(vehicle[0]);
+        System.out.println(vehicle[1]);
+        System.out.println(vehicle[2]);
+
+        System.out.println();
+        }
+    }
+
+    // Both methods can used in tandem: BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
+    // Which will return the full lsit.
 }
