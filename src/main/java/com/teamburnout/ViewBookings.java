@@ -25,17 +25,13 @@ public class ViewBookings {
                 String booking = results.getString("booking_type") + ", " + results.getString("start_time") + " - " + results.getString("end_time") + ": " + results.getString("make") + " " + results.getString("model") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
 
                 if (results.getBoolean("suspended")) {
-                    booking += "This booking has been suspended";
+                    booking += "This booking has been suspended.";
                 }
 
                 if (results.getBoolean("cancelled")) {
-                    booking += "This booking has been cancelled";
+                    booking += "This booking has been cancelled.";
                 }
 
-                bookings.add(booking);
-            }
-
-            for (String booking : bookings) {
                 System.out.println(booking);
             }
         } catch (SQLException se) {
