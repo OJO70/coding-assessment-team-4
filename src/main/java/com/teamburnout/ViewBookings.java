@@ -14,13 +14,13 @@ public class ViewBookings {
         try {
             // Get the bookings
             Connection conn = Database.getConnection();
-            PreparedStatement statement = conn.prepareStatement("SELECT * FROM Bookings WHERE user_id = ?;");
+            PreparedStatement statement = conn.prepareStatement("SELECT * FROM Bookings WHERE user_id = CAST(? AS UUID);");
             statement.setString(1, Login.user_id);
             ResultSet results = statement.executeQuery();
 
             // Get the admin credentials
             while (results.next()) {
-                String booking = results.getString("vehicle_id") + " of " + results.getString("booking_type") + " at a cost of + £" + results.getFloat("total_booking_cost") + ". ";
+                String booking = results.getString("booking_type") + ": " + results.getString("vehicle_id") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
 
                 if (results.getBoolean("suspended")) {
                     booking += "This booking has been suspended";
@@ -31,6 +31,10 @@ public class ViewBookings {
                 }
 
                 bookings.add(booking);
+            }
+
+            for (String booking : bookings) {
+                System.out.println(booking);
             }
         } catch (SQLException se) {
             System.out.print("A database error has occurred: ");
