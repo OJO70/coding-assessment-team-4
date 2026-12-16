@@ -2,7 +2,6 @@ package com.teamburnout;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class MakeBooking {
@@ -102,6 +101,26 @@ public class MakeBooking {
 
         System.out.println("Pick-up location: " + pickupLocation);
         System.out.println("Drop-off location: " + dropoffLocation);
+
+        // Enter isVehicleAvailable confirmation method here
+
+        // This method asks the user for the confirmation of the details they have entered
+        System.out.println("\nAre these details correct? (Y/N)");
+        String confirmation = stdin.nextLine().trim().toUpperCase();
+
+        if (confirmation.equalsIgnoreCase("Y")) {
+            System.out.println("Booking details confirmed!");
+        } else {
+            System.out.println("Booking details not confirmed.\n\n");
+            System.out.println("Would you like to make another booking?\n(Y/N)\n\n");
+            String restart = stdin.nextLine().trim().toUpperCase();
+
+            if (restart.equalsIgnoreCase("Y")) {
+                MakeBooking.main();
+            } else {
+                LoggedInMenu.main();
+            }
+        }
     }
 
     public static void saveBooking() {
