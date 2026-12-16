@@ -12,16 +12,19 @@ public class LoggedInMenu {
         int choice = MainMenuParser.main(5);
 
         if (choice == 1) {
-            //SearchVehicle.main();
+            // Search for vehicles with a specific make and model
+            SearchVehicles.printSearchForMakeAndModel();
+            System.out.println("Press the enter button to return to the menu\n\n");
+            stdin.nextLine();
+            LoggedInMenu.main();
         }
         else if (choice == 2) {
-            System.out.printf("These are the vehicles that we offer:\n\n");
+            System.out.print("These are the vehicles that we offer:\n\n");
             BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             LoggedInMenu.main();
-            // Currently jsut shows the list of vehicvles.
-
+            // Currently just shows the list of vehicles.
         }
         else if (choice == 3) {
             //MakeBooking.main();
