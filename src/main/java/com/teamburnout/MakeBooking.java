@@ -1,8 +1,11 @@
 package com.teamburnout;
+import java.sql.Connection;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Scanner;
+import java.sql.PreparedStatement;
 
 public class MakeBooking {
     public static Scanner stdin = new Scanner(System.in);
@@ -15,14 +18,21 @@ public class MakeBooking {
     private static Location pickupLocation;
     private static Location dropoffLocation;
 
+    private static String selectedVehicleId;
+
     public static void main() {
+        // Controls the booking journey
+        selectedVehicleId = null; // this just resets if they've booked before in this session
 
         while (true) {
 
             // Call the user to input their detials
             enterTimeAndDate();
             enterLocation();
-            // selectAvailableVehicle();
+            selectAvailableVehicle();
+            if (selectedVehicleId == null){
+                return;
+            }
 
             boolean confirmed = confirmBooking();
 
@@ -113,6 +123,24 @@ public class MakeBooking {
 
     public static void selectAvailableVehicle() {
         // Allows the user to select a vehicle.
+        ArrayList<String[]> vehicle = new ArrayList<>();
+
+        String sql = "SELECT v.make, v.model, v.colour, v.vehicle_id FROM Vehicles v"
+                + "WHERE LOWER(v.current_location) = LOWER(?)"
+                + "AND NOT EXISTS ("
+                + "SELECT 1 FROM Bookings b"
+                + "WHERE b.vehicle_id = v.vehicle_id"
+                + "AND b.cancelled = false"
+                + "AND b.start_time < ? AND b.end_time > ?"
+                + ");";
+
+        try (Connection conn = Database.getConnection()
+            PreparedStatement statement = conn.prepareStatement(sql)){
+
+        }
+
+
+
     }
 
     public static boolean confirmBooking() {
