@@ -37,7 +37,8 @@ public class MainMenu {
             }
         }
         else if (choice == 2) {
-            //Register.main();
+            // Register a new user
+            RegisterNewUser.register();
         }
         else {
             System.out.print("Thank you for using our services!\nGoodbye!\n");
