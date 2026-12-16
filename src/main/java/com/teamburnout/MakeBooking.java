@@ -1,11 +1,14 @@
 package com.teamburnout;
 import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
 public class MakeBooking {
     public static Scanner stdin = new Scanner(System.in);
@@ -22,26 +25,29 @@ public class MakeBooking {
 
     public static void main() {
         // Controls the booking journey
-        selectedVehicleId = null; // this just resets if they've booked before in this session
+
 
         while (true) {
+
+            selectedVehicleId = null; // this just resets if they've booked before in this session
 
             // Call the user to input their detials
             enterTimeAndDate();
             enterLocation();
             selectAvailableVehicle();
-            if (selectedVehicleId == null){
+            if (selectedVehicleId == null) {
                 return;
             }
 
             boolean confirmed = confirmBooking();
 
             if (confirmed) {
-                System.out.println("Proceeding to vehicle selection...");
+                System.out.println("Saving your booking..");
                 // If the user has confirmed their booking:
                 // Break the loop and save the booking to the db.
+                saveBooking();
                 break;
-                // saveBooking();
+
 
             } else {
                 System.out.println("[1] Make another booking");
@@ -123,22 +129,63 @@ public class MakeBooking {
 
     public static void selectAvailableVehicle() {
         // Allows the user to select a vehicle.
-        ArrayList<String[]> vehicle = new ArrayList<>();
+        ArrayList<String[]> vehicles = new ArrayList<>();
 
-        String sql = "SELECT v.make, v.model, v.colour, v.vehicle_id FROM Vehicles v"
-                + "WHERE LOWER(v.current_location) = LOWER(?)"
+        String sql = "SELECT v.make, v.model, v.colour, v.vehicle_id FROM Vehicles v "
+                + "WHERE LOWER(v.current_location) = LOWER(?) "
                 + "AND NOT EXISTS ("
-                + "SELECT 1 FROM Bookings b"
-                + "WHERE b.vehicle_id = v.vehicle_id"
-                + "AND b.cancelled = false"
-                + "AND b.start_time < ? AND b.end_time > ?"
+                + "SELECT 1 FROM Bookings b "
+                + "WHERE b.vehicle_id = v.vehicle_id "
+                + "AND b.cancelled = false "
+                + "AND b.start_time < ? AND b.end_time > ? "
                 + ");";
 
-        try (Connection conn = Database.getConnection()
-            PreparedStatement statement = conn.prepareStatement(sql)){
+        try (Connection conn = Database.getConnection();
+             PreparedStatement statement = conn.prepareStatement(sql)) {
 
+            statement.setString(1, pickupLocation.name());
+            statement.setTimestamp(2, Timestamp.valueOf(dropoffDate));
+            statement.setTimestamp(3, Timestamp.valueOf(pickupDate));
+
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    vehicles.add(new String[]{
+                            results.getString("make"),
+                            results.getString("model"),
+                            results.getString("colour"),
+                            results.getString("vehicle_id")
+
+                    });
+                }
+            }
+
+        } catch (SQLException se) {
+            System.out.print("database error has occured: ");
+            se.printStackTrace();
+            return;
         }
+        if (vehicles.isEmpty()) {
+            System.out.println("\nSorry, there are no vehicles available at " + pickupLocation);
+            return;
+        }
+        System.out.println("\nAvailable vehicles at " + pickupLocation + ":\n");
+        BrowseVehicles.printBrowseVehicle(vehicles);
+        while (true) {
+            System.out.println("Enter the number of the vehicle you want(1-" + vehicles.size() + "):");
 
+            try {
+                int choice = Integer.parseInt(stdin.nextLine().trim());
+
+                if (choice >= 1 && choice <= vehicles.size()) {
+                    selectedVehicleId = vehicles.get(choice - 1)[3];
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                // falls through to the message below
+
+            }
+            System.out.println("Invalid choice, please try again.\n");
+        }
 
 
     }
@@ -181,6 +228,48 @@ public class MakeBooking {
 
     public static void saveBooking() {
         // Saves the booking to PostgreSQL.
-        // All the SQL will be defined here.
+        String bookingSql = "INSERT INTO Bookings (booking_id, user_id, vehicle_id, booking_type, start_time, end_time, total_booking_cost, suspended, cancelled) "
+                + "VALUES (CAST(? AS UUID), CAST(? AS UUID), CAST(? AS UUID), ?, ?, ?, ?, false, false);";
+
+        String pickUpSql = "INSERT INTO pick_up_bookings (booking_id, pick_up_location, drop_off_location) "
+                + "VALUES (CAST(? AS UUID), ?, ?);";
+
+        // Placeholder pricing: £50 per day, rounded up (the cost has to be above 0)
+        long hours = java.time.Duration.between(pickupDate, dropoffDate).toHours();
+        long days = Math.max(1, (long) Math.ceil(hours / 24.0));
+        double cost = days * 50.0;
+
+        String bookingId = java.util.UUID.randomUUID().toString();
+
+        try (Connection conn = Database.getConnection()) {
+            conn.setAutoCommit(false); // both inserts succeed together or not at all
+
+            try (PreparedStatement bookingStatement = conn.prepareStatement(bookingSql);
+                 PreparedStatement pickUpStatement = conn.prepareStatement(pickUpSql)) {
+
+                bookingStatement.setString(1, bookingId);
+                bookingStatement.setString(2, Login.user_id);
+                bookingStatement.setString(3, selectedVehicleId);
+                bookingStatement.setString(4, "rental");
+                bookingStatement.setTimestamp(5, Timestamp.valueOf(pickupDate));
+                bookingStatement.setTimestamp(6, Timestamp.valueOf(dropoffDate));
+                bookingStatement.setDouble(7, cost); // placeholder cost
+                bookingStatement.executeUpdate();
+
+                pickUpStatement.setString(1, bookingId);
+                pickUpStatement.setString(2, pickupLocation.name());
+                pickUpStatement.setString(3, dropoffLocation.name());
+                pickUpStatement.executeUpdate();
+
+                conn.commit();
+                System.out.println("Your booking has been made. Total cost: £" + cost + "\n");
+            } catch (SQLException se) {
+                conn.rollback();
+                throw se;
+            }
+        } catch (SQLException se) {
+            System.out.println("database error has occured: ");
+            se.printStackTrace();
+        }
     }
 }
