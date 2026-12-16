@@ -8,12 +8,18 @@ import java.util.Scanner;
 public class MakeBooking {
     public static Scanner stdin = new Scanner(System.in);
 
+    // Variables that will be available for the entire class
+    // to eventually use in the confirmation and store methods.
     private static LocalDateTime pickupDate;
     private static LocalDateTime dropoffDate;
+
+    private static Location pickupLocation;
+    private static Location dropoffLocation;
 
     public static void main() {
         // Controls the booking journey
         enterTimeAndDate();
+        enterLocation();
     }
 
     public static void enterTimeAndDate() {
@@ -54,6 +60,29 @@ public class MakeBooking {
 
     public static void enterLocation() {
         // Collects the pickup location.
+
+        System.out.println("Available locations:\n\n");
+
+        // Lists the availables locations form the enum class.
+        for (Location location : Location.values()) {
+            System.out.println(location);
+        }
+
+        while (true) {
+
+            try {
+                System.out.println("Please enter your pick-up location:\n\n");
+                pickupLocation = Location.valueOf(stdin.nextLine().trim().toUpperCase());
+
+                System.out.println("Please enter your drop-off location:\n\n");
+                dropoffLocation = Location.valueOf(stdin.nextLine().trim().toUpperCase());
+
+                System.out.println("Locations accepted!");
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid location! Please select from the available locations.\n");
+            }
+        }
     }
 
     public static void selectAvailableVehicle() {
