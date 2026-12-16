@@ -14,13 +14,15 @@ public class ViewBookings {
         try {
             // Get the bookings
             Connection conn = Database.getConnection();
-            PreparedStatement statement = conn.prepareStatement("SELECT * FROM Bookings WHERE user_id = CAST(? AS UUID);");
+            PreparedStatement statement = conn.prepareStatement("SELECT * FROM Bookings INNER JOIN Vehicles ON Bookings.vehicle_id = Vehicles.vehicle_id WHERE user_id = CAST(? AS UUID);");
             statement.setString(1, Login.user_id);
             ResultSet results = statement.executeQuery();
 
-            // Get the admin credentials
+            // Print out all the bookings
+            System.out.println("\nYour bookings are:");
+
             while (results.next()) {
-                String booking = results.getString("booking_type") + ": " + results.getString("vehicle_id") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
+                String booking = results.getString("booking_type") + ", " + results.getString("start_time") + " - " + results.getString("end_time") + ": " + results.getString("make") + " " + results.getString("model") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
 
                 if (results.getBoolean("suspended")) {
                     booking += "This booking has been suspended";
