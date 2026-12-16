@@ -15,7 +15,7 @@ colour VARCHAR (50) NOT NULL
 );
 
 CREATE TABLE Bookings (
-booking_id VARCHAR(50) PRIMARY KEY,
+booking_id UUID PRIMARY KEY,
 user_id UUID NOT NULL,
 vehicle_id UUID NOT NULL,
 start_time TIMESTAMP NOT NULL,
@@ -30,14 +30,14 @@ FOREIGN KEY (vehicle_id) REFERENCES Vehicles(vehicle_id)
 );
 
 CREATE TABLE repair_bookings (
-booking_id VARCHAR(50) PRIMARY KEY,
+booking_id UUID PRIMARY KEY,
 maintenance_type VARCHAR(50) NOT NULL,
 FOREIGN KEY (booking_id) REFERENCES Bookings(booking_id),
 CHECK (maintenance_type IN ('REPAIR' , 'MAINTENANCE'))
 );
 
 CREATE TABLE pick_up_bookings (
-booking_id VARCHAR(50) PRIMARY KEY,
+booking_id UUID PRIMARY KEY,
 pick_up_location VARCHAR(50) NOT NULL,
 drop_off_location VARCHAR(50) NOT NULL,
 FOREIGN KEY (booking_id) REFERENCES Bookings(booking_id)

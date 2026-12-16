@@ -27,7 +27,11 @@ public class LoggedInMenu {
             //MakeBooking.main();
         }
         else if (choice == 4) {
-            //ManageBookings.main();
+            // View and manage bookings
+            ViewBookings.viewBookings();
+            System.out.println("Press the enter button to return to the menu\n\n");
+            stdin.nextLine();
+            LoggedInMenu.main();
         }
         else {
             //After log out message return the customer user to the main menu.
