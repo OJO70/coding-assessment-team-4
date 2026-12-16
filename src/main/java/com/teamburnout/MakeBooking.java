@@ -19,7 +19,9 @@ public class MakeBooking {
         // Controls the booking journey
         enterTimeAndDate();
         enterLocation();
-        confirmBooking();
+        // Made confirmBooking return a boolean to avoid the stack
+        // getting clogged with calling repeat methods.
+        boolean confirmed = confirmBooking();
     }
 
     public static void enterTimeAndDate() {
@@ -89,7 +91,7 @@ public class MakeBooking {
         // Allows the user to select a vehicle.
     }
 
-    public static void confirmBooking() {
+    public static boolean confirmBooking() {
         // Displays booking details for confirmation.
 
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -105,22 +107,24 @@ public class MakeBooking {
         // Enter isVehicleAvailable confirmation method here
 
         // This method asks the user for the confirmation of the details they have entered
-        System.out.println("\nAre these details correct? (Y/N)");
-        String confirmation = stdin.nextLine().trim().toUpperCase();
+        while (true) {
 
-        if (confirmation.equalsIgnoreCase("Y")) {
-            System.out.println("Booking details confirmed!");
-        } else {
-            System.out.println("Booking details not confirmed.\n\n");
-            System.out.println("Would you like to make another booking?\n(Y/N)\n\n");
-            String restart = stdin.nextLine().trim().toUpperCase();
+            System.out.println("\nAre these details correct? (Y/N)");
+            String confirmation = stdin.nextLine().trim().toUpperCase();
 
-            if (restart.equalsIgnoreCase("Y")) {
-                MakeBooking.main();
+            if (confirmation.equals("Y")) {
+                System.out.println("Booking details confirmed!");
+                return true;
+
+            } else if (confirmation.equals("N")) {
+                System.out.println("Booking details not confirmed.");
+                return false;
+
             } else {
-                LoggedInMenu.main();
+                System.out.println("Invalid input. Please enter Y or N.");
             }
         }
+
     }
 
     public static void saveBooking() {
