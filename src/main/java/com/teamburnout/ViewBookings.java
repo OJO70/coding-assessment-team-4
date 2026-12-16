@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ViewBookings {
-    public static List<String> viewBookings() {
+    public static List<String> getBookings() {
         List<String> bookings = new ArrayList<>();
 
         try {
@@ -18,9 +18,7 @@ public class ViewBookings {
             statement.setString(1, Login.user_id);
             ResultSet results = statement.executeQuery();
 
-            // Print out all the bookings
-            System.out.println("\nYour bookings are:");
-
+            // Get all the bookings
             while (results.next()) {
                 String booking = results.getString("booking_type") + " - from " + results.getString("start_time") + " to " + results.getString("end_time") + " - " + results.getString("make") + " " + results.getString("model") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
 
@@ -32,7 +30,7 @@ public class ViewBookings {
                     booking += "This booking has been cancelled.";
                 }
 
-                System.out.println(booking);
+                bookings.add(booking);
             }
         } catch (SQLException se) {
             System.out.print("A database error has occurred: ");
@@ -43,5 +41,13 @@ public class ViewBookings {
         }
 
         return bookings;
+    }
+
+    public static void viewBookings() {
+        System.out.println("\nYour bookings are: ");
+
+        for (String booking : getBookings()) {
+            System.out.println(booking);
+        }
     }
 }
