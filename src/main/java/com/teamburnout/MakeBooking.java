@@ -16,12 +16,36 @@ public class MakeBooking {
     private static Location dropoffLocation;
 
     public static void main() {
-        // Controls the booking journey
-        enterTimeAndDate();
-        enterLocation();
-        // Made confirmBooking return a boolean to avoid the stack
-        // getting clogged with calling repeat methods.
-        boolean confirmed = confirmBooking();
+
+        while (true) {
+
+            // Call the user to input their detials
+            enterTimeAndDate();
+            enterLocation();
+            // selectAvailableVehicle();
+
+            boolean confirmed = confirmBooking();
+
+            if (confirmed) {
+                System.out.println("Proceeding to vehicle selection...");
+                // If the user has confirmed their booking:
+                // Break the loop and save the booking to the db.
+                break;
+                // saveBooking();
+
+            } else {
+                System.out.println("[1] Make another booking");
+                System.out.println("[2] Return to user menu");
+
+                int choice = MainMenuParser.main(2);
+                // If the user types 1:
+                // The entire main loop repeats for the user to input their booking detials
+
+                if (choice == 2) {
+                    break;
+                }
+            }
+        }
     }
 
     public static void enterTimeAndDate() {
