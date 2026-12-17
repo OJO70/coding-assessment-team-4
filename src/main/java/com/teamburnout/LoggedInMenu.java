@@ -29,6 +29,7 @@ public class LoggedInMenu {
         else if (choice == 4) {
             // View and manage bookings
             ViewBookings.viewBookings();
+            CancelBooking.cancelBooking();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             LoggedInMenu.main();

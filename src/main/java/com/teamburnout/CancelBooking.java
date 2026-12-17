@@ -14,6 +14,17 @@ public class CancelBooking {
         // Use Mubin's getBookings for the current user.
         List<String> bookings = ViewBookings.getBookings();
 
+        System.out.println("Would you like to cancel a booking? (Y/N)");
+        String confirmation = stdin.nextLine();
+
+        // Exit the method If the user does not want to cancel a booking.
+        if (confirmation.equalsIgnoreCase("N")) {
+            return;
+        } else if (!confirmation.equalsIgnoreCase("Y")) {
+            System.out.println("Invalid input.");
+            return;
+        }
+
         // Check whether the user has any bookings
         if (bookings.isEmpty()) {
             System.out.println("You have no bookings to cancel.");
@@ -21,9 +32,9 @@ public class CancelBooking {
         }
 
         // Display the bookings
-        for (int i = 0; i < bookings.size(); i++) {
-            System.out.println((i + 1) + ". " + bookings.get(i));
-        }
+        // for (int i = 0; i < bookings.size(); i++) {
+        //     System.out.println((i + 1) + ". " + bookings.get(i));
+        // }
 
         System.out.println("Enter the booking number you want to cancel: ");
         int selection = MainMenuParser.main(bookings.size());
