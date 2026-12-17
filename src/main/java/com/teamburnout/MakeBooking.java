@@ -1,0 +1,130 @@
+package com.teamburnout;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
+public class MakeBooking {
+    public static Scanner stdin = new Scanner(System.in);
+
+    // Variables that will be available for the entire class
+    // to eventually use in the confirmation and store methods.
+    private static LocalDateTime pickupDate;
+    private static LocalDateTime dropoffDate;
+
+    private static Location pickupLocation;
+    private static Location dropoffLocation;
+
+    public static void main() {
+        // Controls the booking journey
+        enterTimeAndDate();
+        enterLocation();
+        confirmBooking();
+    }
+
+    public static void enterTimeAndDate() {
+
+        // Enforces date and time formatting
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        while (true) {
+            try {
+
+                System.out.println("Please enter your desired pick-up date (DD/MM/YYYY HH:MM):\n\n");
+                String pickupInput = stdin.nextLine();
+
+                // Uses the formatter above to parse the user input.
+                pickupDate = LocalDateTime.parse(pickupInput, format);
+
+                System.out.println("Please enter your desired drop-off date (DD/MM/YYYY HH:MM):\n\n");
+                String dropoffInput = stdin.nextLine();
+
+                dropoffDate = LocalDateTime.parse(dropoffInput, format);
+
+                // Time and date check: This checks that the date and time ar concurrent and acceptable.
+                if (!dropoffDate.isAfter(pickupDate)) {
+                    System.out.println("Drop-off must be after pick-up. Please try again.\n\n");
+                    continue;
+                    // continue; skips the rest of the code block
+                }
+
+                System.out.println("Acceptable dates provided\n\n");
+                break;
+                //Breaks the while loop to accept the dates.
+
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date format! Please use DD/MM/YYYY HH:MM.\n\n");
+            }
+        }
+    }
+
+    public static void enterLocation() {
+        // Collects the pickup location.
+
+        System.out.println("Available locations:\n\n");
+
+        // Lists the availables locations form the enum class.
+        for (Location location : Location.values()) {
+            System.out.println(location);
+        }
+
+        while (true) {
+
+            try {
+                System.out.println("Please enter your pick-up location:\n\n");
+                pickupLocation = Location.valueOf(stdin.nextLine().trim().toUpperCase());
+
+                System.out.println("Please enter your drop-off location:\n\n");
+                dropoffLocation = Location.valueOf(stdin.nextLine().trim().toUpperCase());
+
+                System.out.println("Locations accepted!");
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid location! Please select from the available locations.\n");
+            }
+        }
+    }
+
+    public static void selectAvailableVehicle() {
+        // Allows the user to select a vehicle.
+    }
+
+    public static void confirmBooking() {
+        // Displays booking details for confirmation.
+
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        System.out.println("\nPlease confirm the booking details below are correct:\n");
+
+        System.out.println("Pick-up date: " + pickupDate.format(format));
+        System.out.println("Drop-off date: " + dropoffDate.format(format));
+
+        System.out.println("Pick-up location: " + pickupLocation);
+        System.out.println("Drop-off location: " + dropoffLocation);
+
+        // Enter isVehicleAvailable confirmation method here
+
+        // This method asks the user for the confirmation of the details they have entered
+        System.out.println("\nAre these details correct? (Y/N)");
+        String confirmation = stdin.nextLine().trim().toUpperCase();
+
+        if (confirmation.equalsIgnoreCase("Y")) {
+            System.out.println("Booking details confirmed!");
+        } else {
+            System.out.println("Booking details not confirmed.\n\n");
+            System.out.println("Would you like to make another booking?\n(Y/N)\n\n");
+            String restart = stdin.nextLine().trim().toUpperCase();
+
+            if (restart.equalsIgnoreCase("Y")) {
+                MakeBooking.main();
+            } else {
+                LoggedInMenu.main();
+            }
+        }
+    }
+
+    public static void saveBooking() {
+        // Saves the booking to PostgreSQL.
+        // All the SQL will be defined here.
+    }
+}
