@@ -11,8 +11,7 @@ import java.time.LocalDateTime;
 
 public class Vehicles {
 
-    // Shows available cars as a numbered list and returns the ID of the one picked
-    // by the user
+    // Shows available cars as a numbered list and returns the ID of the one picked by the user
     public static UUID chooseAvailableVehicle(String customerLocation, LocalDateTime pickUp, LocalDateTime dropOff) {
         List<UUID> vehicleIds = new ArrayList<>();
 
