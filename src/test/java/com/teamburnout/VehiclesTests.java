@@ -20,14 +20,14 @@ public class VehiclesTests {
     public void pickingACarReturnsThatCar() {
         // User types 1
         MainMenuParser.stdin = new Scanner("1\n");
-        assertEquals(rollsRoyce, Vehicles.chooseAvailableVehicle("Edinburgh", pickUp, dropOff));
+        assertEquals(rollsRoyce, Vehicles.chooseAvailableVehicle(Location.EDINBURGH, pickUp, dropOff));
     }
 
     @Test
     public void numberTooBigIsRejected() {
         // User types 50 (not in the list) and then types 1
         MainMenuParser.stdin = new Scanner("50\n1\n");
-        assertEquals(rollsRoyce, Vehicles.chooseAvailableVehicle("Edinburgh", pickUp, dropOff));
+        assertEquals(rollsRoyce, Vehicles.chooseAvailableVehicle(Location.EDINBURGH, pickUp, dropOff));
     }
 
     @Test
@@ -35,7 +35,7 @@ public class VehiclesTests {
         // User types abc and nothing else
         MainMenuParser.stdin = new Scanner("abc\n");
         assertThrows(NullPointerException.class,
-                () -> Vehicles.chooseAvailableVehicle("Edinburgh", pickUp, dropOff));
+                () -> Vehicles.chooseAvailableVehicle(Location.EDINBURGH, pickUp, dropOff));
     }
 
     @Test
@@ -45,7 +45,7 @@ public class VehiclesTests {
         LocalDateTime clashStart = LocalDateTime.of(2026, 12, 21, 9, 0);
         LocalDateTime clashEnd = LocalDateTime.of(2026, 12, 22, 9, 0);
 
-        assertNotEquals(fiesta, Vehicles.chooseAvailableVehicle("London", clashStart, clashEnd));
+        assertNotEquals(fiesta, Vehicles.chooseAvailableVehicle(Location.LONDON, clashStart, clashEnd));;
     }
 
     @Test
@@ -56,7 +56,7 @@ public class VehiclesTests {
         LocalDateTime afterStart = LocalDateTime.of(2026, 12, 24, 9, 0);
         LocalDateTime afterEnd = LocalDateTime.of(2026, 12, 25, 9, 0);
 
-        assertEquals(fiesta, Vehicles.chooseAvailableVehicle("London", afterStart, afterEnd));
+        assertEquals(fiesta, Vehicles.chooseAvailableVehicle(Location.LONDON, afterStart, afterEnd));
     }
 
     @Test
@@ -66,6 +66,6 @@ public class VehiclesTests {
         LocalDateTime afterStart = LocalDateTime.of(2026, 12, 24, 9, 0);
         LocalDateTime afterEnd = LocalDateTime.of(2026, 12, 25, 9, 0);
 
-        assertNotEquals(fiesta, Vehicles.chooseAvailableVehicle("Edinburgh", afterStart, afterEnd));
+        assertNotEquals(fiesta, Vehicles.chooseAvailableVehicle(Location.EDINBURGH, afterStart, afterEnd));
     }
 }
