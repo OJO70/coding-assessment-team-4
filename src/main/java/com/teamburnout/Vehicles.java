@@ -17,14 +17,14 @@ public class Vehicles {
 
         // Hide a car if it has an old booking that overlaps the new request
         String sql = "SELECT vehicle_id, make, model, colour, current_location FROM Vehicles "
-                   + "  WHERE UPPER(current_location) = UPPER(?) "
-                   + "  AND vehicle_id NOT IN ("
-                   + "  SELECT vehicle_id FROM Bookings "
-                   + "  WHERE cancelled = FALSE "
-                   + "  AND suspended = FALSE "
-                   + "  AND start_time < ? " // old start is before the new end
-                   + "  AND end_time > ?" // old end is after the new start
-                   + ") ORDER BY make";
+                + "  WHERE UPPER(current_location) = UPPER(?) "
+                + "  AND vehicle_id NOT IN ("
+                + "  SELECT vehicle_id FROM Bookings "
+                + "  WHERE cancelled = FALSE "
+                + "  AND suspended = FALSE "
+                + "  AND start_time < ? " // old start is before the new end
+                + "  AND end_time > ?" // old end is after the new start
+                + ") ORDER BY make";
 
         try (Connection connection = Database.getConnection()) {
             PreparedStatement findAvailable = connection.prepareStatement(sql);
@@ -48,7 +48,7 @@ public class Vehicles {
                     continue;
                 }
 
-            // available vehicles printed
+                // available vehicles printed
                 vehicleIds.add(id);
                 System.out.println("[" + vehicleIds.size() + "] " + "Make: " + make);
                 System.out.println("    Model: " + model);

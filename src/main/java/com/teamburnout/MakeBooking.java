@@ -130,9 +130,9 @@ public class MakeBooking {
 
     public static void selectAvailableVehicle() {
         UUID vehicleId = Vehicles.chooseAvailableVehicle(
-        pickupLocation,
-        pickupDate,
-        dropoffDate
+                pickupLocation,
+                pickupDate,
+                dropoffDate
         );
 
         if (vehicleId == null) {
@@ -150,7 +150,7 @@ public class MakeBooking {
         String sql = "SELECT make, model, colour FROM Vehicles WHERE vehicle_id = CAST(? AS UUID);";
 
         try (Connection conn = Database.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql)) {
+             PreparedStatement statement = conn.prepareStatement(sql)) {
 
             statement.setString(1, selectedVehicleId);
 
