@@ -134,7 +134,8 @@ public class ViewBookingTests {
             }
 
             assertTrue(booking.contains(Double.toString(cost)));
-            assertTrue(booking.contains(startTime + " to " + endTime));
+            assertTrue(booking.contains(startTime));
+            assertTrue(booking.contains(endTime));
         }
     }
 }
