@@ -41,13 +41,12 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             //SearchVehicle.main();
         }
         else if (choice == 2) {
+            // Browse vehicles
             System.out.print("These are the vehicles that we offer:\n\n");
             BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
             System.out.print("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             AdminMenu.main();
-            // Currently jsut shows the list of vehicvles.
-
         }
         else if (choice == 3) {
             //MakeBooking.main();
@@ -61,10 +60,10 @@ This ASCII pic can be found at https://asciiart.website/art/3161
         }
         else if (choice == 5) {
             // Add a vehicle
-//            AddVehicle.main();
-//            System.out.println("Press the enter button to return to the menu\n\n");
-//            stdin.nextLine();
-//            AdminMenu.main();
+            AddVehicle.main();
+            System.out.println("Press the enter button to return to the menu\n\n");
+            stdin.nextLine();
+            AdminMenu.main();
         }
         else if (choice == 6) {
             // Remove vehicles
