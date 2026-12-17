@@ -28,6 +28,9 @@ public class AdminMenu {
   |  \\__/  |
   `.      .'
     `----'
+------------------------------------------------
+This ASCII pic can be found at https://asciiart.website/art/3161
+------------------------------------------------
                 """);
         System.out.printf("You are succesfully logged in as an admin, %s.\nPlease select an option from below:\n", Login.user_name);
         System.out.printf("[1] Search a Vehicle\n\n[2] Browse Vehicles\n\n[3] Make a booking\n\n[4] Manage bookings\n\n[5] Add vehicles\n\n[6] Remove vehicles\n\n[7] Log out\n");
