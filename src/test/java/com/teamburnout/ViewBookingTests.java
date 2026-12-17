@@ -96,12 +96,13 @@ public class ViewBookingTests {
         try {
             // Insert a fake user into the database.
             Connection conn = Database.getConnection();
-            PreparedStatement statement = conn.prepareStatement("INSERT INTO vehicles (vehicle_id, make, model, colour) VALUES (CAST(? AS UUID), ?, ?, ?);");
+            PreparedStatement statement = conn.prepareStatement("INSERT INTO vehicles (vehicle_id, make, model, colour, current_location) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
             String vehicleID = faker.credentials().userId("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
             statement.setString(1, vehicleID); // Vehicle ID
             statement.setString(2, faker.vehicle().make()); // Make
             statement.setString(3, faker.vehicle().model()); // Model
             statement.setString(4, faker.color().name()); // Colour
+            statement.setString(5, faker.address().cityName()); // Current Location
             statement.execute();
 
             return vehicleID;
