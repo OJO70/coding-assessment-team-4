@@ -71,6 +71,10 @@ This ASCII pic can be found at https://asciiart.website/art/3161
         }
         else if (choice == 6) {
             // Remove vehicles
+            RemoveVehicles.chooseVehicleToRemove();
+            System.out.println("Press the enter button to return to the menu\n\n");
+            stdin.nextLine();
+            AdminMenu.main();
         }
         else {
             //After log out message return the customer user to the main menu.
