@@ -15,67 +15,57 @@ public class RegisterNewUser {
     static Scanner scanner = new Scanner(System.in);
 
     public static String registerAddress() {
-        String address = "";
-        while (true) {
-            System.out.print("Please enter your address: ");
-            address = scanner.nextLine();
+        System.out.print("Please enter your address: ");
+        String address = scanner.nextLine();
 
-            if (address.length() > 200) {
-                // If the address is too long
-                System.out.println("Your address must be below 200 characters. Please try again.");
-            } else if (address.isBlank()) {
-                // If the user did not type anything
-                System.out.println("You must type your address. Please try again.");
-            } else {
-                // If the address fits the requirements
-                break;
-            }
+        if (address.length() > 200) {
+            // If the address is too long
+            System.out.println("Your address must be below 200 characters. Please try again.");
+            return null;
+        } else if (address.isBlank()) {
+            // If the user did not type anything
+            System.out.println("You must type your address. Please try again.");
+            return null;
+        } else {
+            // If the address fits the requirements
+            return address;
         }
-
-        return address;
     }
 
     public static String registerName() {
-        String name = "";
-        while (true) {
-            System.out.print("Please enter your name: ");
-            name = scanner.nextLine();
+        System.out.print("Please enter your name: ");
+        String name = scanner.nextLine();
 
-            if (name.length() > 50) {
-                // If the name is too long
-                System.out.println("Your name must be below 50 characters. Please try again.");
-            } else if (name.isBlank()) {
-                // If the user did not type anything
-                System.out.println("You must type your name. Please try again.");
-            } else {
-                // If the name fits the requirements
-                break;
-            }
+        if (name.length() > 50) {
+            // If the name is too long
+            System.out.println("Your name must be below 50 characters. Please try again.");
+            return null;
+        } else if (name.isBlank()) {
+            // If the user did not type anything
+            System.out.println("You must type your name. Please try again.");
+            return null;
+        } else {
+            // If the name fits the requirements
+            return name;
         }
-
-        return name;
     }
 
     public static String registerPassword() {
-        String password = "";
+        System.out.print("Please enter your password: ");
+        String password = scanner.nextLine();
 
-        while (true) {
-            System.out.print("Please enter your password: ");
-            password = scanner.nextLine();
-
-            if (password.length() > 50) {
-                // If the password is too long
-                System.out.println("Your password must be below 50 characters. Please try again.");
-            } else if (password.isBlank()) {
-                // If the user did not type anything
-                System.out.println("You must type your password. Please try again.");
-            } else {
-                // If the password fits the requirements
-                break;
-            }
+        if (password.length() > 50) {
+            // If the password is too long
+            System.out.println("Your password must be below 50 characters. Please try again.");
+            return null;
+        } else if (password.isBlank()) {
+            // If the user did not type anything
+            System.out.println("You must type your password. Please try again.");
+            return null;
+        } else {
+            // If the password fits the requirements
+            return password;
         }
-
-        return password;
     }
 
     public static String registerUsername() {
@@ -92,41 +82,59 @@ public class RegisterNewUser {
                 existingUsernames.add(results.getString("username"));
             }
         } catch (SQLException se) {
-            System.out.print("A database error has occurred while registering a new username: ");
+            System.out.print("A database error has occurred while retrieving all usernames: ");
             se.printStackTrace();
         } catch (Exception e) {
-            System.out.print("An unknown error has occurred while registering a new username: ");
+            System.out.print("An unknown error has occurred while retrieving all usernames: ");
             e.printStackTrace();
         }
 
-        String username = "";
-        while (true) {
-            System.out.print("Please enter your username: ");
-            username = scanner.nextLine();
+        System.out.print("Please enter your username: ");
+        String username = scanner.nextLine();
 
-            if (username.length() > 50) {
-                // If the username is too long
-                System.out.println("Your username must be below 50 characters. Please try again.");
-            } else if (username.isBlank()) {
-                // If the user did not type anything
-                System.out.println("You must type your username. Please try again.");
-            } else if (existingUsernames.contains(username)) {
-                // If the username has already been taken
-                System.out.println("This username has already been taken. Please try something else.");
-            }else {
-                // If the username fits the requirements
-                break;
-            }
+        if (username.length() > 50) {
+            // If the username is too long
+            System.out.println("Your username must be below 50 characters. Please try again.");
+            return null;
+        } else if (username.isBlank()) {
+            // If the user did not type anything
+            System.out.println("You must type your username. Please try again.");
+            return null;
+        } else if (existingUsernames.contains(username)) {
+            // If the username has already been taken
+            System.out.println("This username has already been taken. Please try something else.");
+            return null;
+        }else {
+            // If the username fits the requirements
+            return username;
         }
-
-        return username;
     }
 
     public static void register() {
-        String name = registerName();
-        String address = registerAddress();
-        String username = registerUsername();
-        String password = registerPassword();
+        // Get the name of the new user
+        String name = null;
+        while (name == null) {
+            name = registerName();
+        }
+
+        // Get the address of the new user
+        String address = null;
+        while (address == null) {
+            address = registerAddress();
+        }
+
+        // Get the username of the new user
+        String username = null;
+        while (username == null) {
+            username = registerUsername();
+        }
+
+        // Get the password of the new user
+        String password = null;
+        while (password == null) {
+            password = registerPassword();
+        }
+
         String new_id = "";
 
         try {
