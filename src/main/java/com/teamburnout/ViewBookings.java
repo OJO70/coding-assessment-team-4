@@ -20,15 +20,24 @@ public class ViewBookings {
 
             // Get all the bookings
             while (results.next()) {
-                String booking = results.getString("booking_type") + " - from " + results.getString("start_time") + " to " + results.getString("end_time") + " - " + results.getString("make") + " " + results.getString("model") + " at a cost of £" + results.getFloat("total_booking_cost") + ". ";
+                String booking = "Booking ID: " + results.getString("booking_id")
+                + "\nBooking Type: " + results.getString("booking_type")
+                + "\nStart Time: " + results.getString("start_time")
+                + "\nEnd Time: " + results.getString("end_time")
+                + "\nMake: " + results.getString("make")
+                + "\nModel: " + results.getString("model")
+                + "\nTotal Cost: £" + results.getFloat("total_booking_cost");
 
                 if (results.getBoolean("suspended")) {
-                    booking += "This booking has been suspended.";
+                    booking += "\nThis booking has been suspended.";
                 }
 
                 if (results.getBoolean("cancelled")) {
-                    booking += "This booking has been cancelled.";
+                    booking += "\nThis booking has been cancelled.";
                 }
+
+                // Added some spacing between each booking
+                booking += "\n\n---\n\n";
 
                 bookings.add(booking);
             }
@@ -46,8 +55,10 @@ public class ViewBookings {
     public static void viewBookings() {
         System.out.println("\nYour bookings are: ");
 
-        for (String booking : getBookings()) {
-            System.out.println(booking);
+        List<String> bookings = getBookings();
+
+        for (int i = 0; i < bookings.size(); i++) {
+            System.out.println((i + 1) + ". " + bookings.get(i));
         }
     }
 }
