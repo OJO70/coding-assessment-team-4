@@ -50,6 +50,7 @@ public class LoggedInMenu {
                 // Currently jsut shows the list of vehicvles.
             }
             else if (choice == 3) {
+                // Make a booking
                 MakeBooking.main();
                 System.out.println("Press the enter button to return to the menu\n\n");
                 stdin.nextLine();
