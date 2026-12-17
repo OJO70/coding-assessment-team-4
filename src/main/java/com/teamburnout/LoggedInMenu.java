@@ -21,7 +21,6 @@ public class LoggedInMenu {
                 System.out.println("Press the enter button to return to the menu\n\n");
                 stdin.nextLine();
                 // Currently jsut shows the list of vehicvles.
-
             }
             else if (choice == 3) {
                 MakeBooking.main();
@@ -31,6 +30,7 @@ public class LoggedInMenu {
             else if (choice == 4) {
                 // View and manage bookings
                 ViewBookings.viewBookings();
+                CancelBooking.cancelBooking();
                 System.out.println("Press the enter button to return to the menu\n\n");
                 stdin.nextLine();
             }
