@@ -33,27 +33,36 @@ public class CancelBooking {
         // Strips so we just now have the booking ID.
         String bookingID = selectedBooking.split("\n")[0].replace("Booking ID: ", "");
 
+        // Separeted the previous try and catch block into two seperate methods.
         try {
-            Connection conn = Database.getConnection();
-
-            PreparedStatement statement = conn.prepareStatement(
-                "UPDATE Bookings SET cancelled = TRUE WHERE booking_id = CAST(? AS UUID) AND user_id = CAST(? AS UUID);"
-            );
-
-            statement.setString(1, bookingID);
-            statement.setString(2, Login.user_id);
-
-            int rowsUpdated = statement.executeUpdate();
+            int rowsUpdated = updateBookingCancellation(bookingID, Login.user_id);
 
             if (rowsUpdated == 1) {
                 System.out.println("Booking successfully cancelled!");
             } else {
                 System.out.println("Booking could not be cancelled.");
             }
-            
+
         } catch (SQLException se) {
             System.out.println("A database error occurred.");
             se.printStackTrace();
         }
+    }
+
+    // This updates the row with the cancelled booking
+    // and just handles the SQL.
+    public static int updateBookingCancellation(String bookingID, String userID)
+        throws SQLException {
+
+        Connection conn = Database.getConnection();
+
+        PreparedStatement statement = conn.prepareStatement(
+            "UPDATE Bookings SET cancelled = TRUE WHERE booking_id = CAST(? AS UUID) AND user_id = CAST(? AS UUID);"
+        );
+
+        statement.setString(1, bookingID);
+        statement.setString(2, userID);
+
+        return statement.executeUpdate();
     }
 }
