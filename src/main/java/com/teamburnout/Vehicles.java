@@ -6,19 +6,30 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public class Vehicles {
 
     // Shows available cars as a numbered list and returns the ID of the one picked
     // by the user
-    public static UUID chooseAvailableVehicle() {
+    public static UUID chooseAvailableVehicle(String customerLocation, LocalDateTime pickUp, LocalDateTime dropOff) {
         List<UUID> vehicleIds = new ArrayList<>();
 
+        // Hide a car if it has an old booking that overlaps the new request
         String sql = "SELECT vehicle_id, make, model, colour, current_location FROM Vehicles "
-                + "WHERE vehicle_id NOT IN (SELECT vehicle_id FROM Bookings) ORDER BY make";
+                   + "WHERE vehicle_id NOT IN ("
+                   + "  SELECT vehicle_id FROM Bookings "
+                   + "  WHERE cancelled = FALSE "
+                   + "  AND suspended = FALSE "
+                   + "  AND start_time < ? " // old start is before the new end
+                   + "  AND end_time > ?" // old end is after the new start
+                   + ") ORDER BY make";
 
         try (Connection connection = Database.getConnection()) {
             PreparedStatement findAvailable = connection.prepareStatement(sql);
+            findAvailable.setTimestamp(1, Timestamp.valueOf(dropOff));
+            findAvailable.setTimestamp(2, Timestamp.valueOf(pickUp));
             ResultSet cars = findAvailable.executeQuery();
 
             // read each available car from the results
@@ -29,6 +40,13 @@ public class Vehicles {
                 String model = cars.getString("model");
                 String colour = cars.getString("colour");
                 String location = cars.getString("current_location");
+
+                // Skip this car if it won't be at the customer location
+                boolean sameLocation = location.equalsIgnoreCase(customerLocation);
+                if (sameLocation == false) {
+                    continue;
+                }
+
             // available vehicles printed
                 vehicleIds.add(id);
                 System.out.println("[" + vehicleIds.size() + "] " + "Make: " + make);
@@ -43,7 +61,7 @@ public class Vehicles {
         }
 
         if (vehicleIds.isEmpty()) {
-            System.out.println("No cars are available.");
+            System.out.println("No cars are available at " + customerLocation + " for those dates.");
             return null;
         }
 
