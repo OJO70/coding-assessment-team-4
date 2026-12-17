@@ -7,7 +7,6 @@ import java.sql.SQLException;
 
 public class AddVehicle {
 
-
     private static String ask(String prompt){
         while(true){
             System.out.print(prompt);
@@ -19,45 +18,54 @@ public class AddVehicle {
             System.out.println("This cant be empty");
         }
     }
+
+    // keeps asking until the admin types one of the locations in the Location enum
+    private static Location askLocation() {
+        System.out.println("Available locations:");
+        for (Location location : Location.values()) {
+            System.out.println(location);
+        }
+
+        while (true) {
+            try {
+                return Location.valueOf(ask("Location: ").toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid location! Please select from the available locations.");
+            }
+        }
+    }
+
     public static void main() {
         System.out.println("-- Add a vehicle -- ");
 
-        // checking if the user is an admin
-        System.out.print("Enter your username: ");
-        String adminUser = MainMenu.stdin.nextLine();
-        System.out.print("Enter your password: ");
-        String adminPass = MainMenu.stdin.nextLine();
-
-        if(!Login.loginAsAdmin(adminUser, adminPass)){
-            System.out.println("Access denied. Only admins can add vehicles");
-            return;
-
-        }
-        // asking the admin to enter the make, model and colour of the vehicle they're creating
+        // asking the admin to enter the make, model, colour and location of the vehicle they're creating
         String make = ask("Make: ");
         String model = ask("Model: ");
         String colour = ask("Colour: ");
+        Location location = askLocation();
 
         // making sure the details are correct
-        System.out.print("\n Please check the details:\n");
-        System.out.printf("Make: %s\n Model: %s\n Colour: %s\n", make, model,colour);
-        System.out.print("Add this vehicle? (y/n)");
+        System.out.print("\nPlease check the details:\n");
+        System.out.printf("Make: %s\nModel: %s\nColour: %s\nLocation: %s\n", make, model, colour, location);
+        System.out.print("Add this vehicle? (y/n) ");
 
         if(!MainMenu.stdin.nextLine().trim().equalsIgnoreCase("y")) {
             System.out.print("Cancelled. No vehicle was added.\n");
             return;
         }
+
         // inserting the vehicle into the database
-        String sql = "INSERT INTO Vehicles (vehicle_id, make, model, colour) VALUES(?, ?, ?, ?);";
+        String sql = "INSERT INTO Vehicles (vehicle_id, make, model, colour, current_location) VALUES(?, ?, ?, ?, ?);";
 
         try(Connection conn = Database.getConnection();
             PreparedStatement statement = conn.prepareStatement(sql)) {
 
             UUID id = UUID.randomUUID();
             statement.setObject(1, id);
-            statement.setObject(2, make);
-            statement.setObject(3, model);
-            statement.setObject(4, colour);
+            statement.setString(2, make);
+            statement.setString(3, model);
+            statement.setString(4, colour);
+            statement.setString(5, location.name());
             statement.executeUpdate();
 
             System.out.printf("Vehicle added successfully (id: %s).\n", id);
@@ -66,8 +74,5 @@ public class AddVehicle {
             System.out.print("Database error occurred: ");
             se.printStackTrace();
         }
-
-
     }
-
 }
