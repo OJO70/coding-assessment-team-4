@@ -3,6 +3,9 @@ package com.teamburnout;
 import java.sql.*;
 
 public class Login {
+    public static String user_id;
+    public static String user_name;
+
     public static boolean loginAsAdmin(String username, String password) {
         try {
             // Get the number of users with this username and password
@@ -16,6 +19,8 @@ public class Login {
             int userCount = 0;
 
             while (results.next()) {
+                user_id = results.getString("user_id");
+                user_name = results.getString("name");
                 userCount++;
             }
 
@@ -50,6 +55,8 @@ public class Login {
             int userCount = 0;
 
             while (results.next()) {
+                user_id = results.getString("user_id");
+                user_name = results.getString("name");
                 userCount++;
             }
 

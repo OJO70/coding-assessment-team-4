@@ -18,7 +18,7 @@ public class Database {
         try (InputStream in = Database.class.getClassLoader().getResourceAsStream(PROPERTIES_FILE)){
             // getResources will just return null instead of throwing when it cant find the file.
             if (in == null) {
-                throw new RuntimeException(PROPERTIES_FILE + "cant find it on the classpath");
+                throw new RuntimeException(PROPERTIES_FILE + ": cant find it on the classpath");
             }
 
             props.load(in);
