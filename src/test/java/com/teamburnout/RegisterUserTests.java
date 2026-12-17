@@ -48,4 +48,23 @@ public class RegisterUserTests {
 
         assertEquals(newName, RegisterNewUser.registerName());
     }
+
+    @Test
+    void enterInvalidPassword() {
+        String[] passwords = {"", faker.lorem().characters(50, 100)};
+
+        for (String password : passwords) {
+            RegisterNewUser.scanner = new Scanner(password + "\n");
+
+            assertNull(RegisterNewUser.registerPassword());
+        }
+    }
+
+    @Test
+    void enterValidPassword() {
+        String newPassword = faker.credentials().password();
+        RegisterNewUser.scanner = new Scanner(newPassword + "\n");
+
+        assertEquals(newPassword, RegisterNewUser.registerPassword());
+    }
 }
