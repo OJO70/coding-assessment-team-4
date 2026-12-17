@@ -19,7 +19,7 @@ public class RegisterUserTests {
 
     @Test
     void enterInvalidAddress() {
-        String[] addresses = {"", faker.lorem().characters(200, 1000)};
+        String[] addresses = {"", faker.lorem().characters(201, 1000)};
 
         for (String address : addresses) {
             RegisterNewUser.scanner = new Scanner(address + "\n");
@@ -38,7 +38,7 @@ public class RegisterUserTests {
 
     @Test
     void enterInvalidName() {
-        String[] names = {"", faker.lorem().characters(50, 100)};
+        String[] names = {"", faker.lorem().characters(51, 100)};
 
         for (String name : names) {
             RegisterNewUser.scanner = new Scanner(name + "\n");
@@ -57,7 +57,7 @@ public class RegisterUserTests {
 
     @Test
     void enterInvalidPassword() {
-        String[] passwords = {"", faker.lorem().characters(50, 100)};
+        String[] passwords = {"", faker.lorem().characters(51, 100)};
 
         for (String password : passwords) {
             RegisterNewUser.scanner = new Scanner(password + "\n");
@@ -76,7 +76,7 @@ public class RegisterUserTests {
 
     @Test
     void enterInvalidUsernames() {
-        List<String> usernames = new ArrayList<>(List.of(new String[] {"", faker.lorem().characters(50, 100)}));
+        List<String> usernames = new ArrayList<>(List.of(new String[] {"", faker.lorem().characters(51, 100)}));
 
         try {
             // Get every username from the database
