@@ -42,7 +42,7 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             SearchVehicles.printSearchForMakeAndModel();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            LoggedInMenu.main();
+            AdminMenu.main();
         }
         else if (choice == 2) {
             // Browse vehicles
