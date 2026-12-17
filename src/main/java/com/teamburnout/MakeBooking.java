@@ -144,6 +144,34 @@ public class MakeBooking {
 
     }
 
+    public static void displaySelectedVehicle() {
+        // Use the UUID from selectAvailableVehicle to display in the confirmBooking.
+
+        String sql = "SELECT make, model, colour FROM Vehicles WHERE vehicle_id = CAST(? AS UUID);";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql)) {
+
+            statement.setString(1, selectedVehicleId);
+
+            try (ResultSet results = statement.executeQuery()) {
+
+                if (results.next()) {
+                    System.out.println("\nSelected vehicle:");
+                    System.out.println("Make: " + results.getString("make"));
+                    System.out.println("Model: " + results.getString("model"));
+                    System.out.println("Colour: " + results.getString("colour"));
+                } else {
+                    System.out.println("Selected vehicle could not be found.");
+                }
+            }
+
+        } catch (SQLException se) {
+            System.out.println("A database error occurred.");
+            se.printStackTrace();
+        }
+    }
+
     public static boolean confirmBooking() {
         // Displays booking details for confirmation.
 
@@ -156,6 +184,8 @@ public class MakeBooking {
 
         System.out.println("Pick-up location: " + pickupLocation);
         System.out.println("Drop-off location: " + dropoffLocation);
+
+        displaySelectedVehicle();
 
         // Enter isVehicleAvailable confirmation method here
 
