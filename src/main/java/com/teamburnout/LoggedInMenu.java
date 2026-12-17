@@ -6,6 +6,35 @@ public class LoggedInMenu {
     public static Scanner stdin = new Scanner(System.in);
 
     public static void main() {
+        System.out.print("""
+                                              _,-""--.__  ___
+                                            /'  __      ''   '\\_
+                                          ,'          \\   __    '\\
+                                         )           \\    ___     (
+                                       ,'  _.--._ \\     __         \\
+                                      /   /      " \\_.-.___         )
+                                      /  (               \\,_        |
+                                      \\ /                / /\\_      \\
+                                      // ,,_               ///      \\
+                                     /\\    '=,              /\\      /
+                                     ||  \\_  \\      _.,,._   /)    (
+                                     (|    "" )  / _     '"   /   _/
+                                      |       /     ',__.-    / ,/)
+                                      |                      ",/ /
+                                      |     (     \\          ' /,\\
+                                 _____\\      '-"-'           .'   )
+                             _,-"     \\  -,-.__     '  .   ,'      )
+                          ,-'          \\   \\'-."-. )    ,-'   <    )_
+                         /              \\   '-.-'      /      \\  ,"  "-._
+                        /               ''._       _,-|        '<        "-._
+                      ,'                 '.__----:"    \\         '.          "-.
+                     /    /           |      ""\"'   /   |          '.
+                    /    /            \\          ,-'    |            '._
+                   /    /              \\             /  \\               '-.
+                  /     /                \\         /    \\                  '-,
+                 /     /                         /       \\                    '-
+                /      |                                 \\
+                """);
         System.out.printf("You are succesfully logged in, %s.\nPlease select an option from below:\n", Login.user_name);
         System.out.printf("[1] Search a Vehicle\n\n[2] Browse Vehicles\n\n[3] Make a booking\n\n[4] Manage bookings\n\n[5] Log out\n");
 
