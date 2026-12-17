@@ -12,12 +12,13 @@ import java.time.LocalDateTime;
 public class Vehicles {
 
     // Shows available cars as a numbered list and returns the ID of the one picked by the user
-    public static UUID chooseAvailableVehicle(String customerLocation, LocalDateTime pickUp, LocalDateTime dropOff) {
+    public static UUID chooseAvailableVehicle(Location pickUpLocation, LocalDateTime pickUp, LocalDateTime dropOff) {
         List<UUID> vehicleIds = new ArrayList<>();
 
         // Hide a car if it has an old booking that overlaps the new request
         String sql = "SELECT vehicle_id, make, model, colour, current_location FROM Vehicles "
-                   + "WHERE vehicle_id NOT IN ("
+                   + "  WHERE UPPER(current_location) = UPPER(?) "
+                   + "  AND vehicle_id NOT IN ("
                    + "  SELECT vehicle_id FROM Bookings "
                    + "  WHERE cancelled = FALSE "
                    + "  AND suspended = FALSE "
@@ -27,8 +28,9 @@ public class Vehicles {
 
         try (Connection connection = Database.getConnection()) {
             PreparedStatement findAvailable = connection.prepareStatement(sql);
-            findAvailable.setTimestamp(1, Timestamp.valueOf(dropOff));
-            findAvailable.setTimestamp(2, Timestamp.valueOf(pickUp));
+            findAvailable.setString(1, pickUpLocation.name());
+            findAvailable.setTimestamp(2, Timestamp.valueOf(dropOff));
+            findAvailable.setTimestamp(3, Timestamp.valueOf(pickUp));
             ResultSet cars = findAvailable.executeQuery();
 
             // read each available car from the results
@@ -41,7 +43,7 @@ public class Vehicles {
                 String location = cars.getString("current_location");
 
                 // Skip this car if it won't be at the customer location
-                boolean sameLocation = location.equalsIgnoreCase(customerLocation);
+                boolean sameLocation = location.equalsIgnoreCase(pickUpLocation.name());
                 if (sameLocation == false) {
                     continue;
                 }
@@ -60,7 +62,7 @@ public class Vehicles {
         }
 
         if (vehicleIds.isEmpty()) {
-            System.out.println("No cars are available at " + customerLocation + " for those dates.");
+            System.out.println("No cars are available at " + pickUpLocation + " for those dates.");
             return null;
         }
 
