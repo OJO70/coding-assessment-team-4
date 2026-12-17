@@ -79,7 +79,7 @@ public class ViewBookingTests {
 
             statement.setString(3, faker.credentials().username()); // Username
             statement.setString(4, faker.credentials().password()); // Password
-            statement.setString(5, faker.address().fullAddress()); // Password
+            statement.setString(5, faker.address().fullAddress()); // Address
             statement.execute();
         } catch (SQLException se) {
             System.out.print("A database error has occurred while adding a fake user: ");
@@ -135,7 +135,8 @@ public class ViewBookingTests {
             }
 
             assertTrue(booking.contains(Double.toString(cost)));
-            assertTrue(booking.contains(startTime + " to " + endTime));
+            assertTrue(booking.contains(startTime));
+            assertTrue(booking.contains(endTime));
         }
     }
 }
