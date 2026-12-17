@@ -43,7 +43,7 @@ public class LoggedInMenu {
             SearchVehicles.printSearchForMakeAndModel();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            LoggedInMenu.main();
+            main();
         }
         else if (choice == 2) {
             // Currently just shows the list of vehicles.
@@ -51,12 +51,14 @@ public class LoggedInMenu {
             BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
+            main();
         }
         else if (choice == 3) {
             // Make a booking
             MakeBooking.main();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
+            main();
         }
         else if (choice == 4) {
             // View and manage bookings
@@ -64,6 +66,7 @@ public class LoggedInMenu {
             CancelBooking.cancelBooking();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
+            main();
         }
         else {
             //After log out message return the customer user to the main menu.
