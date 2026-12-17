@@ -41,13 +41,12 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             //SearchVehicle.main();
         }
         else if (choice == 2) {
+            // Currently just shows the list of vehicles.
             System.out.printf("These are the vehicles that we offer:\n\n");
             BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             AdminMenu.main();
-            // Currently jsut shows the list of vehicvles.
-
         }
         else if (choice == 3) {
             //MakeBooking.main();
