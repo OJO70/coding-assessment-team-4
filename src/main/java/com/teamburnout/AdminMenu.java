@@ -38,7 +38,11 @@ This ASCII pic can be found at https://asciiart.website/art/3161
         int choice = MainMenuParser.main(7);
 
         if (choice == 1) {
-            //SearchVehicle.main();
+            // Search for vehicles with a specific make and model
+            SearchVehicles.printSearchForMakeAndModel();
+            System.out.println("Press the enter button to return to the menu\n\n");
+            stdin.nextLine();
+            LoggedInMenu.main();
         }
         else if (choice == 2) {
             // Browse vehicles

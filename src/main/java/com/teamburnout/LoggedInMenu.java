@@ -38,9 +38,13 @@ public class LoggedInMenu {
             System.out.printf("[1] Search a Vehicle\n\n[2] Browse Vehicles\n\n[3] Make a booking\n\n[4] Manage bookings\n\n[5] Log out\n");
 
             int choice = MainMenuParser.main(5);
-
+          
             if (choice == 1) {
-                //SearchVehicle.main();
+                // Search for vehicles with a specific make and model
+                SearchVehicles.printSearchForMakeAndModel();
+                System.out.println("Press the enter button to return to the menu\n\n");
+                stdin.nextLine();
+                LoggedInMenu.main();
             }
             else if (choice == 2) {
                 // Currently just shows the list of vehicles.
