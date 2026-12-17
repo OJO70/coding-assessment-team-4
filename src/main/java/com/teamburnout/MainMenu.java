@@ -27,9 +27,9 @@ public class MainMenu {
 
             if (Login.loginAsAdmin(username, password)) {
                 // If the user successfully logs in as an admin
-                LoggedInMenu.main();
+                AdminMenu.main();
             } else if (Login.loginAsUser(username, password)) {
-                // If the user successfully logs in
+                // If the user successfully logs in as a customer
                 LoggedInMenu.main();
             } else {
                 // If the user fails to log in
