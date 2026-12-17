@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import net.datafaker.Faker;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class RegisterUserTests {
     static Faker faker = new Faker(Locale.UK);
@@ -17,7 +18,7 @@ public class RegisterUserTests {
         for (String address : addresses) {
             RegisterNewUser.scanner = new Scanner(address + "\n");
 
-            assertEquals(null, RegisterNewUser.registerAddress());
+            assertNull(RegisterNewUser.registerAddress());
         }
     }
 
@@ -27,5 +28,24 @@ public class RegisterUserTests {
         RegisterNewUser.scanner = new Scanner(newAddress + "\n");
 
         assertEquals(newAddress, RegisterNewUser.registerAddress());
+    }
+
+    @Test
+    void enterInvalidName() {
+        String[] names = {"", faker.lorem().characters(50, 100)};
+
+        for (String name : names) {
+            RegisterNewUser.scanner = new Scanner(name + "\n");
+
+            assertNull(RegisterNewUser.registerName());
+        }
+    }
+
+    @Test
+    void enterValidName() {
+        String newName = faker.name().fullName();
+        RegisterNewUser.scanner = new Scanner(newName + "\n");
+
+        assertEquals(newName, RegisterNewUser.registerName());
     }
 }
