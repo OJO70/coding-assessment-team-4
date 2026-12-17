@@ -8,8 +8,7 @@ import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import net.datafaker.Faker;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RemoveVehicleTests {
     static Faker faker = new Faker(Locale.UK);
@@ -63,5 +62,10 @@ public class RemoveVehicleTests {
             System.out.print("An unknown error has occurred while removing a vehicle during unit testing: ");
             e.printStackTrace();
         }
+    }
+
+    @Test
+    void removeInvalidVehicle() {
+        assertTrue(RemoveVehicles.removeVehicle(faker.credentials().userId("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")));
     }
 }
