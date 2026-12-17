@@ -70,4 +70,3 @@ public class Vehicles {
         return vehicleIds.get(userChoice - 1);
     }
 }
-
