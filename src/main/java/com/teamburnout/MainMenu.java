@@ -9,7 +9,6 @@ public class MainMenu {
 
     public static void main() {
         while(true) {
-
             System.out.print("""
                      | |__  _   _ _ __ _ __   ___  _   _| |_
                      | '_ \\| | | | '__| '_ \\ / _ \\| | | | __|
@@ -30,10 +29,10 @@ public class MainMenu {
 
                 if (Login.loginAsAdmin(username, password)) {
                     // If the user successfully logs in as an admin
-                    LoggedInMenu.main();
+                     AdminMenu.main();
                     break;
                 } else if (Login.loginAsUser(username, password)) {
-                    // If the user successfully logs in
+                    // If the user successfully logs in as a customer
                     LoggedInMenu.main();
                     break;
                 } else {

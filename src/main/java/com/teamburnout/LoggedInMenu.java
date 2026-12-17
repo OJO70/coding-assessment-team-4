@@ -6,6 +6,33 @@ public class LoggedInMenu {
     public static Scanner stdin = new Scanner(System.in);
 
     public static void main() {
+        System.out.print("""
+            _____________
+         .-'             '-.
+       .'                   '.
+      /                       \\
+     /                         \\
+    |       ___       ___       |
+    |      /   \\     /   \\      |
+    |      \\___/     \\___/      |
+    |                           |
+    |             |             |
+    |            / \\            |
+    |                           |
+    |        \\_________/        |
+     \\                         /
+      '.                     .'
+        '-._______________.-'
+             |         |
+             |         |
+         ____|         |____
+      .-'                   '-.
+    .'                         '.
+   /                             \\
+  /                               \\
+ /                                 \\
+/___________________________________\\
+                """);
         while (true) {
             System.out.printf("You are succesfully logged in, %s.\nPlease select an option from below:\n", Login.user_name);
             System.out.printf("[1] Search a Vehicle\n\n[2] Browse Vehicles\n\n[3] Make a booking\n\n[4] Manage bookings\n\n[5] Log out\n");
