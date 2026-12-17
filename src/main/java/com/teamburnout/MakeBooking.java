@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.UUID;
 
 public class MakeBooking {
     public static Scanner stdin = new Scanner(System.in);
@@ -128,65 +129,18 @@ public class MakeBooking {
     }
 
     public static void selectAvailableVehicle() {
-        // Allows the user to select a vehicle.
-        ArrayList<String[]> vehicles = new ArrayList<>();
+        UUID vehicleId = Vehicles.chooseAvailableVehicle(
+        pickupLocation,
+        pickupDate,
+        dropoffDate
+        );
 
-        String sql = "SELECT v.make, v.model, v.colour, v.vehicle_id FROM Vehicles v "
-                + "WHERE LOWER(v.current_location) = LOWER(?) "
-                + "AND NOT EXISTS ("
-                + "SELECT 1 FROM Bookings b "
-                + "WHERE b.vehicle_id = v.vehicle_id "
-                + "AND b.cancelled = false "
-                + "AND b.start_time < ? AND b.end_time > ? "
-                + ");";
-
-        try (Connection conn = Database.getConnection();
-             PreparedStatement statement = conn.prepareStatement(sql)) {
-
-            statement.setString(1, pickupLocation.name());
-            statement.setTimestamp(2, Timestamp.valueOf(dropoffDate));
-            statement.setTimestamp(3, Timestamp.valueOf(pickupDate));
-
-            try (ResultSet results = statement.executeQuery()) {
-                while (results.next()) {
-                    vehicles.add(new String[]{
-                            results.getString("make"),
-                            results.getString("model"),
-                            results.getString("colour"),
-                            results.getString("vehicle_id")
-
-                    });
-                }
-            }
-
-        } catch (SQLException se) {
-            System.out.print("database error has occured: ");
-            se.printStackTrace();
+        if (vehicleId == null) {
+            selectedVehicleId = null;
             return;
         }
-        if (vehicles.isEmpty()) {
-            System.out.println("\nSorry, there are no vehicles available at " + pickupLocation);
-            return;
-        }
-        System.out.println("\nAvailable vehicles at " + pickupLocation + ":\n");
-        BrowseVehicles.printBrowseVehicle(vehicles);
-        while (true) {
-            System.out.println("Enter the number of the vehicle you want(1-" + vehicles.size() + "):");
 
-            try {
-                int choice = Integer.parseInt(stdin.nextLine().trim());
-
-                if (choice >= 1 && choice <= vehicles.size()) {
-                    selectedVehicleId = vehicles.get(choice - 1)[3];
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                // falls through to the message below
-
-            }
-            System.out.println("Invalid choice, please try again.\n");
-        }
-
+        selectedVehicleId = vehicleId.toString();
 
     }
 
