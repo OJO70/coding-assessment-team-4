@@ -119,4 +119,79 @@ public class DatabaseTests {
             e.printStackTrace();
         }
     }
+
+    @Test
+    void addDuplicateVehicleID() {
+        List<String> ids = new ArrayList<>();
+
+        try {
+            // Get every vehicle ID from the database
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("SELECT vehicle_id FROM vehicles;");
+            ResultSet results = statement.executeQuery();
+
+            // Add them to a list
+            while (results.next()) {
+                ids.add(results.getString("vehicle_id"));
+            }
+
+            for (String id : ids) {
+                // Try to add these IDs to a database
+                statement = conn.prepareStatement("INSERT INTO vehicles (vehicle_id, make, model, colour, current_location) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
+
+                statement.setString(1, id); // Vehicle ID
+                String make = faker.vehicle().make();
+                statement.setString(2, make); // Make
+                statement.setString(3, faker.vehicle().model(make)); // Model
+                statement.setString(4, faker.color().name()); // Colour
+                statement.setString(5, faker.address().cityName()); // Current Location
+
+                assertThrows(PSQLException.class, statement::execute);
+            }
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding a duplicate vehicle ID: ");
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void addInvalidVehicleID() {
+        try {
+            // Insert an invalid vehicle ID into the database.
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("INSERT INTO vehicles (vehicle_id, make, model, colour, current_location) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
+
+            statement.setString(1, faker.credentials().userId("^[0-9a-fA-F]{0,31}$")); // Vehicle ID
+            String make = faker.vehicle().make();
+            statement.setString(2, make); // Make
+            statement.setString(3, faker.vehicle().model(make)); // Model
+            statement.setString(4, faker.color().name()); // Colour
+            statement.setString(5, faker.address().cityName()); // Current Location
+
+            assertThrows(PSQLException.class, statement::execute);
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding an invalid vehicle ID: ");
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void addNoVehicleID() {
+        try {
+            // Insert no vehicle ID into the database.
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("INSERT INTO vehicles (make, model, colour, current_location) VALUES (?, ?, ?, ?);");
+
+            String make = faker.vehicle().make();
+            statement.setString(1, make); // Make
+            statement.setString(2, faker.vehicle().model(make)); // Model
+            statement.setString(3, faker.color().name()); // Colour
+            statement.setString(4, faker.address().cityName()); // Current Location
+
+            assertThrows(PSQLException.class, statement::execute);
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding no vehicle ID: ");
+            e.printStackTrace();
+        }
+    }
 }
