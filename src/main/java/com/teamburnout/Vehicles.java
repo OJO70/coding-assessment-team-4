@@ -3,6 +3,7 @@ package com.teamburnout;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -68,5 +69,38 @@ public class Vehicles {
 
         int userChoice = MainMenuParser.consoleInt(vehicleIds.size());
         return vehicleIds.get(userChoice - 1);
+    }
+
+    public static boolean isVehicleAvailable(
+            String vehicleID,
+            String bookingID,
+            LocalDateTime newPickupDate,
+            LocalDateTime newDropoffDate
+    ) throws SQLException {
+
+        String sql = "SELECT COUNT(*) FROM Bookings "
+                + "WHERE vehicle_id = CAST(? AS UUID) "
+                + "AND booking_id != CAST(? AS UUID) "
+                + "AND cancelled = FALSE "
+                + "AND suspended = FALSE "
+                + "AND start_time < ? "
+                + "AND end_time > ?;";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql)) {
+
+            statement.setString(1, vehicleID);
+            statement.setString(2, bookingID);
+            statement.setTimestamp(3, Timestamp.valueOf(newDropoffDate));
+            statement.setTimestamp(4, Timestamp.valueOf(newPickupDate));
+
+            try (ResultSet results = statement.executeQuery()) {
+                if (results.next()) {
+                    return results.getInt(1) == 0;
+                }
+            }
+        }
+
+        return false;
     }
 }
