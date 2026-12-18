@@ -63,6 +63,7 @@ public class LoggedInMenu {
                 // View and manage bookings
                 ViewBookings.viewBookings();
                 CancelBooking.cancelBooking();
+                ChangeBookingDateTime.changeBookingDateTime();
                 System.out.println("Press the enter button to return to the menu\n\n");
                 stdin.nextLine();
             }
