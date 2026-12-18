@@ -18,6 +18,38 @@ public class DatabaseTests {
     static Faker faker = new Faker(Locale.UK);
 
     @Test
+    void addDuplicateUsername() {
+        List<String> usernames = new ArrayList<>();
+
+        try {
+            // Get every username from the database
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("SELECT username FROM users;");
+            ResultSet results = statement.executeQuery();
+
+            // Add them to a list
+            while (results.next()) {
+                usernames.add(results.getString("username"));
+            }
+
+            for (String username : usernames) {
+                statement = conn.prepareStatement("INSERT INTO users (user_id, name, username, password, address) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
+
+                statement.setString(1, faker.credentials().userId("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")); // User ID
+                statement.setString(2, faker.name().fullName()); // Full name
+                statement.setString(3, username); // Username
+                statement.setString(4, faker.credentials().password()); // Password
+                statement.setString(5, faker.address().fullAddress()); // Address
+
+                assertThrows(PSQLException.class, statement::execute);
+            }
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding a duplicate username during unit testing: ");
+            e.printStackTrace();
+        }
+    }
+
+    @Test
     void addDuplicateUserPrimaryKey() {
         List<String> ids = new ArrayList<>();
 
@@ -35,7 +67,7 @@ public class DatabaseTests {
             for (String id : ids) {
                 statement = conn.prepareStatement("INSERT INTO users (user_id, name, username, password, address) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
 
-                statement.setString(1, id); // Full name
+                statement.setString(1, id); // User ID
                 statement.setString(2, faker.name().fullName()); // Full name
                 statement.setString(3, faker.credentials().username()); // Username
                 statement.setString(4, faker.credentials().password()); // Password
@@ -56,7 +88,7 @@ public class DatabaseTests {
             Connection conn = Database.getConnection();
             PreparedStatement statement = conn.prepareStatement("INSERT INTO users (user_id, name, username, password, address) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
 
-            statement.setString(1, faker.credentials().userId("^[0-9a-fA-F]{0,31}$")); // Full name
+            statement.setString(1, faker.credentials().userId("^[0-9a-fA-F]{0,31}$")); // User ID
             statement.setString(2, faker.name().fullName()); // Full name
             statement.setString(3, faker.credentials().username()); // Username
             statement.setString(4, faker.credentials().password()); // Password
