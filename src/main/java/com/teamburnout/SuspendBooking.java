@@ -26,8 +26,9 @@ public class SuspendBooking {
             String findSql = "SELECT * FROM Bookings WHERE user_id = ? AND suspended = FALSE AND cancelled = FALSE";
             PreparedStatement findBookings = connection.prepareStatement(findSql);
             findBookings.setObject(1, UUID.fromString(Login.user_id));
-            ResultSet results = findBookings.executeQuery();   
-     // show each booking with a number and save its id
+            ResultSet results = findBookings.executeQuery();
+            
+            // show each booking with a number and save its id
             int number = 1;
             while (results.next()) {
                 UUID id = results.getObject("booking_id", UUID.class);
@@ -40,6 +41,6 @@ public class SuspendBooking {
             }
         } catch (Exception exception) {
             System.out.println("Something went wrong: " + exception.getMessage());
-        }       
+        }
     }
 }
