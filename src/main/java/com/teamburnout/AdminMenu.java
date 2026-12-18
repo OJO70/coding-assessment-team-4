@@ -42,7 +42,7 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             SearchVehicles.printSearchForMakeAndModel();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            LoggedInMenu.main();
+            main();
         }
         else if (choice == 2) {
             // Browse vehicles
@@ -50,13 +50,14 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             BrowseVehicles.printBrowseVehicle(BrowseVehicles.browseVehicle());
             System.out.print("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            AdminMenu.main();
+            main();
         }
         else if (choice == 3) {
             // Make a booking
             MakeBooking.main();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
+            main();
         }
         else if (choice == 4) {
             // View and manage bookings
@@ -64,21 +65,21 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             CancelBooking.cancelBooking();
             System.out.print("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            AdminMenu.main();
+            main();
         }
         else if (choice == 5) {
             // Add a vehicle
             AddVehicle.main();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            AdminMenu.main();
+            main();
         }
         else if (choice == 6) {
             // Remove vehicles
             RemoveVehicles.chooseVehicleToRemove();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
-            AdminMenu.main();
+            main();
         }
         else {
             //After log out message return the customer user to the main menu.
