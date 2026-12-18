@@ -64,6 +64,7 @@ This ASCII pic can be found at https://asciiart.website/art/3161
             ViewBookings.viewBookings();
             CancelBooking.cancelBooking();
             SuspendBooking.suspendBooking();
+            ChangeBookingDateTime.changeBookingDateTime();
             System.out.print("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             main();
