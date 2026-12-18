@@ -10,6 +10,9 @@ public class ChangeBookingDateTime {
 
     public static Scanner stdin = new Scanner(System.in);
 
+    private static LocalDateTime newPickupDate;
+    private static LocalDateTime newDropoffDate;
+
     public static void changeBookingDateTime() {
 
         // Retrieve the current user's bookings
@@ -41,6 +44,38 @@ public class ChangeBookingDateTime {
         // Extract the booking ID
         String bookingID = selectedBooking.split("\n")[0]
                 .replace("Booking ID: ", "");
+
+        enterNewDateTime();
+    }
+
+    public static void enterNewDateTime() {
+
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        while (true) {
+            try {
+                System.out.println("Enter the new pick-up date (DD/MM/YYYY HH:MM):");
+                String pickupInput = stdin.nextLine();
+
+                newPickupDate = LocalDateTime.parse(pickupInput, format);
+
+                System.out.println("Enter the new drop-off date (DD/MM/YYYY HH:MM):");
+                String dropoffInput = stdin.nextLine();
+
+                newDropoffDate = LocalDateTime.parse(dropoffInput, format);
+
+                if (!newDropoffDate.isAfter(newPickupDate)) {
+                    System.out.println("Drop-off must be after pick-up. Please try again.");
+                    continue;
+                }
+
+                System.out.println("New dates accepted!");
+                break;
+
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date format! Please use DD/MM/YYYY HH:MM.");
+            }
+        }
     }
     
 }
