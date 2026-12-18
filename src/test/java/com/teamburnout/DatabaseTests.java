@@ -4,10 +4,12 @@ import net.datafaker.Faker;
 import org.junit.jupiter.api.Test;
 import org.postgresql.util.PSQLException;
 
+import javax.swing.text.View;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -16,6 +18,90 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DatabaseTests {
     static Faker faker = new Faker(Locale.UK);
+
+    @Test
+    void addDuplicateBookingID() {
+        List<String> ids = new ArrayList<>();
+
+        try {
+            // Get every booking ID from the database
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("SELECT booking_id FROM bookings;");
+            ResultSet results = statement.executeQuery();
+
+            // Add them to a list
+            while (results.next()) {
+                ids.add(results.getString("booking_id"));
+            }
+
+            for (String id : ids) {
+                // Try to add these IDs to a database
+                statement = conn.prepareStatement("INSERT INTO bookings (booking_id, user_id, vehicle_id, start_time, end_time, booking_type, total_booking_cost) VALUES (CAST(? AS UUID), ?, ?, ?, ?, ?, ?);");
+
+                statement.setString(1, id); // Booking ID
+                ViewBookingTests.addFakeUser();
+                statement.setString(2, Login.user_id); // User ID
+                String vehicle = ViewBookingTests.addFakeVehicle();
+                statement.setString(3, vehicle); // Vehicle ID
+                statement.setString(4, faker.timeAndDate().past(10, ChronoUnit.WEEKS, "uuuu-MM-dd HH:mm:ss")); // Start Time
+                statement.setString(5, faker.timeAndDate().future(10, ChronoUnit.WEEKS, "uuuu-MM-dd HH:mm:ss")); // End Time
+                statement.setString(6, "rental"); // Booking Type
+                statement.setDouble(7, faker.number().randomDouble(2, 0, 1000)); // Total Booking Cost
+
+                assertThrows(PSQLException.class, statement::execute);
+            }
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding a duplicate booking ID: ");
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void addInvalidBookingID() {
+        try {
+            // Insert an invalid booking ID into the database.
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("INSERT INTO bookings (booking_id, user_id, vehicle_id, start_time, end_time, booking_type, total_booking_cost) VALUES (CAST(? AS UUID), ?, ?, ?, ?, ?, ?);");
+
+            statement.setString(1, faker.credentials().userId("^[0-9a-fA-F]{0,31}$")); // Booking ID
+            ViewBookingTests.addFakeUser();
+            statement.setString(2, Login.user_id); // User ID
+            String vehicle = ViewBookingTests.addFakeVehicle();
+            statement.setString(3, vehicle); // Vehicle ID
+            statement.setString(4, faker.timeAndDate().past(10, ChronoUnit.WEEKS, "uuuu-MM-dd HH:mm:ss")); // Start Time
+            statement.setString(5, faker.timeAndDate().future(10, ChronoUnit.WEEKS, "uuuu-MM-dd HH:mm:ss")); // End Time
+            statement.setString(6, "rental"); // Booking Type
+            statement.setDouble(7, faker.number().randomDouble(2, 0, 1000)); // Total Booking Cost
+
+            assertThrows(PSQLException.class, statement::execute);
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding an invalid booking ID: ");
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void addNoBookingID() {
+        try {
+            // Insert no booking ID into the database.
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("INSERT INTO bookings (user_id, vehicle_id, start_time, end_time, booking_type, total_booking_cost) VALUES (?, ?, ?, ?, ?, ?);");
+
+            ViewBookingTests.addFakeUser();
+            statement.setString(1, Login.user_id); // User ID
+            String vehicle = ViewBookingTests.addFakeVehicle();
+            statement.setString(2, vehicle); // Vehicle ID
+            statement.setString(3, faker.timeAndDate().past(10, ChronoUnit.WEEKS, "uuuu-MM-dd HH:mm:ss")); // Start Time
+            statement.setString(4, faker.timeAndDate().future(10, ChronoUnit.WEEKS, "uuuu-MM-dd HH:mm:ss")); // End Time
+            statement.setString(5, "rental"); // Booking Type
+            statement.setDouble(6, faker.number().randomDouble(2, 0, 1000)); // Total Booking Cost
+
+            assertThrows(PSQLException.class, statement::execute);
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding no booking ID: ");
+            e.printStackTrace();
+        }
+    }
 
     @Test
     void addDuplicateUsername() {
