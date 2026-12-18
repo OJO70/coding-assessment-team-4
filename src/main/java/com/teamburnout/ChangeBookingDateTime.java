@@ -53,14 +53,29 @@ public class ChangeBookingDateTime {
         enterNewDateTime();
 
         try {
-        String vehicleID = getVehicleID(bookingID);
+            String vehicleID = getVehicleID(bookingID);
 
-        if (vehicleID == null) {
-            System.out.println("Booking could not be found.");
-            return;
-        }
+            if (vehicleID == null) {
+                System.out.println("Booking could not be found.");
+                return;
+            }
 
-        // System.out.println("Vehicle ID retrieved: " + vehicleID);
+            // Check whether the vehicle is available for the new dates
+            boolean available = Vehicles.isVehicleAvailable(
+                vehicleID,
+                bookingID,
+                newPickupDate,
+                newDropoffDate
+            );
+
+            if (!available) {
+                System.out.println("Vehicle unavailable for the requested dates.");
+                return;
+            }
+
+            System.out.println("Vehicle is available for the new dates!");
+
+            // System.out.println("Vehicle ID retrieved: " + vehicleID);
 
     } catch (SQLException se) {
         System.out.println("A database error occurred.");
