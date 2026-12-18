@@ -75,7 +75,13 @@ public class ChangeBookingDateTime {
 
             System.out.println("Vehicle is available for the new dates!");
 
-            // System.out.println("Vehicle ID retrieved: " + vehicleID);
+            int rowsUpdated = saveBookingDateTime(bookingID);
+
+            if (rowsUpdated == 1) {
+                System.out.println("Booking dates successfully updated!");
+            } else {
+                System.out.println("Booking could not be updated.");
+            }
 
     } catch (SQLException se) {
         System.out.println("A database error occurred.");
@@ -132,6 +138,27 @@ public class ChangeBookingDateTime {
         }
 
         return null;
+    }
+
+    public static int saveBookingDateTime(String bookingID) throws SQLException {
+
+        // To update the booking after all the validation.
+        String sql = "UPDATE Bookings "
+                + "SET start_time = ?, end_time = ? "
+                + "WHERE booking_id = CAST(? AS UUID) "
+                + "AND user_id = CAST(? AS UUID) "
+                + "AND cancelled = FALSE;";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql)) {
+
+            statement.setTimestamp(1, java.sql.Timestamp.valueOf(newPickupDate));
+            statement.setTimestamp(2, java.sql.Timestamp.valueOf(newDropoffDate));
+            statement.setString(3, bookingID);
+            statement.setString(4, Login.user_id);
+
+            return statement.executeUpdate();
+        }
     }
     
 }
