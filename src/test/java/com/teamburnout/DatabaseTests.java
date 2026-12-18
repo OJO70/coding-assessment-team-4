@@ -6,12 +6,48 @@ import org.postgresql.util.PSQLException;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DatabaseTests {
     static Faker faker = new Faker(Locale.UK);
+
+    @Test
+    void addDuplicateUserPrimaryKey() {
+        List<String> ids = new ArrayList<>();
+
+        try {
+            // Get every username from the database
+            Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement("SELECT user_id FROM users;");
+            ResultSet results = statement.executeQuery();
+
+            // Add them to a list
+            while (results.next()) {
+                ids.add(results.getString("user_id"));
+            }
+
+            for (String id : ids) {
+                statement = conn.prepareStatement("INSERT INTO users (user_id, name, username, password, address) VALUES (CAST(? AS UUID), ?, ?, ?, ?);");
+
+                statement.setString(1, id); // Full name
+                statement.setString(2, faker.name().fullName()); // Full name
+                statement.setString(3, faker.credentials().username()); // Username
+                statement.setString(4, faker.credentials().password()); // Password
+                statement.setString(5, faker.address().fullAddress()); // Address
+
+                assertThrows(PSQLException.class, statement::execute);
+            }
+        } catch (Exception e) {
+            System.out.print("An unknown error has occurred while adding a duplicate primary key for the table 'users': ");
+            e.printStackTrace();
+        }
+    }
 
     @Test
     void addInvalidUserPrimaryKey() {
@@ -28,7 +64,7 @@ public class DatabaseTests {
 
             assertThrows(PSQLException.class, statement::execute);
         } catch (Exception e) {
-            System.out.print("An unknown error has occurred while adding no primary key for the table 'users': ");
+            System.out.print("An unknown error has occurred while adding an invalid primary key for the table 'users': ");
             e.printStackTrace();
         }
     }
