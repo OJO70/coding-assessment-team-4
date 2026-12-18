@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# This will destroy any data already in the database exept for the sql files in:
+# src/main/java/com/teamburnout/db
+docker compose down -v
+
 set -e
 
 # Navigate to repository root
@@ -11,10 +15,10 @@ source .env
 set +a
 
 echo "Starting PostgreSQL..."
-docker compose up -d
+docker compose up -d --wait
 
 # Added sleep for 5 seconds because the container does not come up in time for the script to carry on going.
-sleep 5
+#sleep 5
 
 # Creates the database and then inputs the data from the sql files made by Abdul.
 echo "Creating database tables..."

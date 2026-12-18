@@ -14,4 +14,11 @@ mvn, docker and docker compose need to be isntalled for this project to run.
 
 `bash start.sh`
 
-The appropriate .env file will also be provided
+The appropriate .env file will also be provided.
+
+
+The script above does restart the database again; due to:
+
+`docker compose down -v`
+
+Which destroys the volumes.
