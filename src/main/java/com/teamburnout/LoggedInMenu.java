@@ -65,6 +65,7 @@ public class LoggedInMenu {
             ViewBookings.viewBookings();
             CancelBooking.cancelBooking();
             SuspendBooking.suspendBooking();
+            ChangeBookingDateTime.changeBookingDateTime();
             System.out.println("Press the enter button to return to the menu\n\n");
             stdin.nextLine();
             main();
