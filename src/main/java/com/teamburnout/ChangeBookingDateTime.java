@@ -2,6 +2,10 @@ package com.teamburnout;
 
 import java.util.List;
 import java.util.Scanner;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -45,7 +49,23 @@ public class ChangeBookingDateTime {
         String bookingID = selectedBooking.split("\n")[0]
                 .replace("Booking ID: ", "");
 
+        // Get the new date and time for the user.
         enterNewDateTime();
+
+        try {
+        String vehicleID = getVehicleID(bookingID);
+
+        if (vehicleID == null) {
+            System.out.println("Booking could not be found.");
+            return;
+        }
+
+        // System.out.println("Vehicle ID retrieved: " + vehicleID);
+
+    } catch (SQLException se) {
+        System.out.println("A database error occurred.");
+        se.printStackTrace();
+    }
     }
 
     public static void enterNewDateTime() {
@@ -76,6 +96,27 @@ public class ChangeBookingDateTime {
                 System.out.println("Invalid date format! Please use DD/MM/YYYY HH:MM.");
             }
         }
+    }
+
+    // Get the appropriate Vehicle ID for the booking to check if still avialable.
+    public static String getVehicleID(String bookingID) throws SQLException {
+
+        String sql = "SELECT vehicle_id FROM Bookings WHERE booking_id = CAST(? AS UUID) AND user_id = CAST(? AS UUID);";
+
+        try (Connection conn = Database.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql)) {
+
+            statement.setString(1, bookingID);
+            statement.setString(2, Login.user_id);
+
+            ResultSet results = statement.executeQuery();
+
+            if (results.next()) {
+                return results.getString("vehicle_id");
+            }
+        }
+
+        return null;
     }
     
 }
