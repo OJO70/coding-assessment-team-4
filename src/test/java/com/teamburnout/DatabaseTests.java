@@ -50,6 +50,8 @@ public class DatabaseTests {
 
                 assertThrows(PSQLException.class, statement::execute);
             }
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding a duplicate booking ID: ");
             e.printStackTrace();
@@ -74,6 +76,8 @@ public class DatabaseTests {
             statement.setDouble(7, faker.number().randomDouble(2, 0, 1000)); // Total Booking Cost
 
             assertThrows(PSQLException.class, statement::execute);
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding an invalid booking ID: ");
             e.printStackTrace();
@@ -97,6 +101,8 @@ public class DatabaseTests {
             statement.setDouble(6, faker.number().randomDouble(2, 0, 1000)); // Total Booking Cost
 
             assertThrows(PSQLException.class, statement::execute);
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding no booking ID: ");
             e.printStackTrace();
@@ -129,6 +135,8 @@ public class DatabaseTests {
 
                 assertThrows(PSQLException.class, statement::execute);
             }
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding a duplicate username during unit testing: ");
             e.printStackTrace();
@@ -161,6 +169,8 @@ public class DatabaseTests {
 
                 assertThrows(PSQLException.class, statement::execute);
             }
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding a duplicate primary key for the table 'users': ");
             e.printStackTrace();
@@ -181,6 +191,8 @@ public class DatabaseTests {
             statement.setString(5, faker.address().fullAddress()); // Address
 
             assertThrows(PSQLException.class, statement::execute);
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding an invalid primary key for the table 'users': ");
             e.printStackTrace();
@@ -200,6 +212,7 @@ public class DatabaseTests {
             statement.setString(4, faker.address().fullAddress()); // Address
 
             assertThrows(PSQLException.class, statement::execute);
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding no primary key for the table 'users': ");
             e.printStackTrace();
@@ -234,6 +247,8 @@ public class DatabaseTests {
 
                 assertThrows(PSQLException.class, statement::execute);
             }
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding a duplicate vehicle ID: ");
             e.printStackTrace();
@@ -255,6 +270,8 @@ public class DatabaseTests {
             statement.setString(5, faker.address().cityName()); // Current Location
 
             assertThrows(PSQLException.class, statement::execute);
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding an invalid vehicle ID: ");
             e.printStackTrace();
@@ -275,6 +292,8 @@ public class DatabaseTests {
             statement.setString(4, faker.address().cityName()); // Current Location
 
             assertThrows(PSQLException.class, statement::execute);
+
+            conn.close();
         } catch (Exception e) {
             System.out.print("An unknown error has occurred while adding no vehicle ID: ");
             e.printStackTrace();

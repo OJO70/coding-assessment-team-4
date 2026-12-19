@@ -25,6 +25,8 @@ public class LoginTests {
                 username = results.getString("username");
                 password = results.getString("password");
             }
+
+            conn.close();
         } catch (SQLException se) {
             System.out.print("A database error has occurred: ");
             se.printStackTrace();

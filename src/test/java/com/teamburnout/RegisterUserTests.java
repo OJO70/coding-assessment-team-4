@@ -88,6 +88,8 @@ public class RegisterUserTests {
             while (results.next()) {
                 usernames.add(results.getString("username"));
             }
+
+            conn.close();
         } catch (SQLException se) {
             System.out.print("A database error has occurred while retrieving all usernames during unit testing: ");
             se.printStackTrace();

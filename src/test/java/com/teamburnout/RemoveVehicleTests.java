@@ -55,6 +55,8 @@ public class RemoveVehicleTests {
             }
 
             assertEquals(0, resultCount);
+
+            conn.close();
         } catch (SQLException se) {
             System.out.print("A database error has occurred while removing a vehicle during unit testing: ");
             se.printStackTrace();

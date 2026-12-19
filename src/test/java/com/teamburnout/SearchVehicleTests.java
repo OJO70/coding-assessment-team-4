@@ -27,6 +27,8 @@ public class SearchVehicleTests {
             statement.setString(4, faker.color().name()); // Colour
             statement.setString(5, faker.address().cityName()); // Current Location
             statement.execute();
+
+            conn.close();
         } catch (SQLException se) {
             System.out.print("A database error has occurred while adding a fake vehicle: ");
             se.printStackTrace();
