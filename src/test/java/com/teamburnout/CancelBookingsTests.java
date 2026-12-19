@@ -44,6 +44,8 @@ public class CancelBookingsTests {
 
         assertTrue(results.next());
         assertTrue(results.getBoolean("cancelled"));
+
+        conn.close();
     }
     
     @Test
@@ -63,5 +65,5 @@ public class CancelBookingsTests {
 
         // Check that no bookings were updated
         assertEquals(0, rowsUpdated);
-}
+    }
 }

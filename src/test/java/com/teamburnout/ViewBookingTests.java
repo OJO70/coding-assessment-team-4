@@ -50,6 +50,8 @@ public class ViewBookingTests {
 
             statement.execute();
 
+            conn.close();
+
             return bookingID;
         } catch (SQLException se) {
             System.out.print("A database error has occurred while adding a fake booking: ");
@@ -81,6 +83,8 @@ public class ViewBookingTests {
             statement.setString(4, faker.credentials().password()); // Password
             statement.setString(5, faker.address().fullAddress()); // Address
             statement.execute();
+
+            conn.close();
         } catch (SQLException se) {
             System.out.print("A database error has occurred while adding a fake user: ");
             se.printStackTrace();
@@ -104,6 +108,8 @@ public class ViewBookingTests {
             statement.setString(4, faker.color().name()); // Colour
             statement.setString(5, faker.address().cityName()); // Current Location
             statement.execute();
+
+            conn.close();
 
             return vehicleID;
         } catch (SQLException se) {
